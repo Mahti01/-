@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мой магазинчик — 0.12.0</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мой магазинчик — 0.13.0</title><style>
 *{box-sizing:border-box}body{margin:0;background:#c5d1d1;color:#f5f6f7;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}button{font:inherit;border:0;cursor:pointer;color:inherit;touch-action:manipulation}button:active{transform:scale(.97)}#world{position:fixed;inset:0}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.top,.bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.panel{pointer-events:auto;background:#182727ed;border:1px solid #ffffff20;border-radius:14px;padding:12px;box-shadow:0 6px 25px #0002;backdrop-filter:blur(12px)}.brand{font-weight:800;font-size:15px;letter-spacing:.04em}.muted{color:#a7bab8;font-size:11px}.money{font-weight:750;font-size:23px;color:#c5ebac}.stats{display:flex;gap:16px;margin-top:8px}.stats b{font-size:14px;display:block}.controls{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.controls button{width:42px;height:42px;border-radius:10px;background:#233736ef;font-size:21px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions button,#start{background:#d6edb8;color:#233321;padding:11px 15px;border-radius:10px;font-weight:750}.actions button.secondary{background:#3a5250;color:white}.actions button:disabled{opacity:.45;cursor:default}.hint{align-self:center;color:#243b38;background:#f3f5efdd;padding:7px 12px;border-radius:30px;font-size:11px;text-align:center}.toast{position:absolute;left:50%;top:26%;transform:translateX(-50%);background:#19362a;color:#d9ffbd;border-radius:18px;padding:10px 18px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}#menu{position:absolute;inset:0;background:linear-gradient(90deg,#112725ef,#11272560);display:flex;align-items:center;justify-content:flex-start;padding:clamp(20px,7vw,100px)}#menu[hidden]{display:none}.intro{max-width:400px}.intro h1{font-size:clamp(32px,6vw,66px);line-height:1;margin:10px 0 15px}.intro p{color:#c3d3cc;line-height:1.55}.intro small{display:block;margin-top:20px;color:#a6bbb4}#error{position:absolute;inset:0;background:#1a2929;display:grid;place-items:center;text-align:center;padding:30px;z-index:10}#error[hidden]{display:none}@media(max-width:600px){.panel{padding:9px}.stats{gap:10px}.brand{font-size:13px}.money{font-size:19px}.actions button{font-size:12px;padding:10px}.bottom{align-items:flex-end}.hint{font-size:10px}.controls button{width:36px;height:36px}}
 
 #inventory{position:absolute;inset:0;z-index:5;background:#0b1d1cb0;display:grid;place-items:center;padding:12px;pointer-events:auto}
@@ -25,7 +25,8 @@
 
 #financeModal{position:absolute;inset:0;z-index:5;background:#0b1d1cb0;display:grid;place-items:center;padding:12px;pointer-events:auto}
 #financeModal[hidden]{display:none}.financeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.financeGrid>div{background:#263c39;padding:10px;border-radius:10px;font-size:12px}.financeGrid b{display:block;color:#d0f0b4;font-size:16px;margin-top:3px}.pricingRow{display:grid;grid-template-columns:1fr auto;gap:8px;background:#243634;border-radius:10px;padding:10px;margin:6px 0;align-items:center}.pricingRow small{display:block;color:#b9c9c4;font-size:11px}.priceControls{display:flex;align-items:center;gap:6px}.priceControls button{width:34px;height:34px;background:#45635b;border-radius:8px;font-size:18px}.priceControls button:disabled{opacity:.35}.priceControls b{min-width:55px;text-align:center}.dayReport{background:#263c39;border-radius:9px;padding:10px;margin:8px 0;font-size:12px}.dayReport b{color:#d0f0b4}.clockLine{font-size:11px;color:#c5d5c9;margin-top:3px}
-</style></head><body><div id="world"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">МОЙ МАГАЗИНЧИК <span class="muted">v0.12.0</span></div><div class="money" id="money">0 ₽</div><div class="clockLine" id="gameClock">День 1 · 08:00</div><div class="stats"><div><span class="muted">Товары</span><b id="stock">30/40</b></div><div><span class="muted">Продажи</span><b id="sales">0</b></div><div><span class="muted">Покупатели</span><b id="customers">0</b></div><div><span class="muted">Валовая прибыль</span><b id="profit">0 ₽</b></div></div></div><div class="controls"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="rotate" aria-label="Повернуть">↻</button><button id="resetCam" aria-label="Сброс камеры">⌂</button></div></div><div id="checkoutInfo" class="checkoutInfo" aria-live="polite">Ожидаем покупателей</div><div id="receiptPanel" class="receiptPanel" hidden><div class="receiptTitle"><b>КАССА 01</b><span id="receiptStage"></span></div><div id="receiptItems"></div><div class="receiptTotal"><span>К оплате</span><b id="receiptTotal">0 ₽</b></div></div><div class="hint">Товары на ленте → сканирование → оплата → упаковка</div><div class="bottom"><div class="panel actions"><button id="sell" disabled>Касса: нет покупателя</button><button class="secondary" id="restock">📦 Ассортимент</button><button class="secondary" id="staffButton">👥 Персонал</button><button class="secondary" id="buildButton">🏗 Строительство</button><button class="secondary" id="financeButton">📊 Экономика</button><button class="secondary" id="upgrade">Улучшить кассу · 600 ₽</button></div></div></div><div class="toast" id="toast"></div><div id="inventory" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="invTitle"><div class="invHead"><h2 id="invTitle">Ассортимент магазина</h2><button id="closeInventory" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Выручка</small><b id="invRevenue">0 ₽</b></div><div><small>Себестоимость продаж</small><b id="invCogs">0 ₽</b></div><div><small>Валовая прибыль</small><b id="invProfit">0 ₽</b></div></div><div class="supplySummary"><b id="deliveryStatus">Нет поставок</b><div id="deliveryDetail" class="muted"></div><button id="unloadButton" disabled>Разгрузить грузовик</button></div><div id="categoryRows"></div><p class="muted">Заказ оплачивается сразу. Товар прибывает на грузовике, после разгрузки хранится на складе. Кнопка «На полку» запускает перенос коробки. Грузчик заказывает и разгружает, работник зала пополняет полки. Закройте меню, чтобы запущенная работа продолжалась. Прибыль = выручка минус себестоимость продаж.</p></section></div><div id="staffModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="staffTitle"><div class="invHead"><h2 id="staffTitle">Персонал магазина</h2><button id="closeStaff" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Расходы на персонал</small><b id="staffExpense">0 ₽</b></div><div><small>Зарплата / мин.</small><b id="staffPayroll">0 ₽</b></div><div><small>Результат после персонала</small><b id="staffResult">0 ₽</b></div></div><div id="staffRows"></div><div class="warehouseLine" id="warehouseLine"></div><p class="muted">Без наёмного кассира игрок сам сканирует товары ожидающего покупателя и принимает оплату. Наём включает первую минуту работы. Зарплата списывается каждые 60 секунд активной игры. При нехватке денег сотрудник приостанавливает работу. Грузчик закупает запас, работник зала переносит его на полки. Закупки оплачиваются из кассы. В открытом меню время игры остановлено.</p></section></div><div id="buildModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="buildTitle"><div class="invHead"><h2 id="buildTitle">Развитие магазина</h2><button id="closeBuild" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Площадь</small><b id="buildArea">165 м²</b></div><div><small>Торговый запас</small><b id="buildCap">70 шт.</b></div><div><small>Кассы</small><b id="buildRegisters">1</b></div></div><div id="buildRows"></div><p class="muted">Оборудование устанавливается в заранее отведённых местах. Новая площадь не включает товар: наполните полки через ассортимент или персонал. Вторая касса — самообслуживание, не требует отдельного сотрудника.</p></section></div><div id="financeModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="financeTitle"><div class="invHead"><h2 id="financeTitle">Экономика магазина</h2><button id="closeFinance" aria-label="Закрыть">✕</button></div><div class="financeGrid"><div>Выручка<b id="finRevenue"></b></div><div>Себестоимость проданного<b id="finCogs"></b></div><div>Персонал<b id="finStaff"></b></div><div>Аренда и коммунальные<b id="finBills"></b></div><div>Операционный результат<b id="finNet"></b></div><div>Развитие и оборудование<b id="finCapital"></b></div><div>Долг по платежам<b id="finDebt"></b></div><div>Репутация<b id="finRep"></b></div></div><p class="muted" id="finSchedule"></p><button id="payDebt" class="secondary" style="background:#45635b;border-radius:8px;padding:9px">Погасить задолженность</button><h3>Розничные цены</h3><div id="pricingRows"></div><h3>Отчёты за дни</h3><div id="dayReports"></div><p class="muted">Операционный результат = выручка − себестоимость − расходы на персонал − начисленные обязательные платежи. Покупка оборудования показана отдельно. Старые продажи сохранены, история дней начинается с этой версии. В меню игровое время остановлено.</p></section></div><div id="menu"><div class="intro"><div class="muted">NOVIX · ЭКОНОМИЧЕСКИЙ СИМУЛЯТОР</div><h1>Мой<br>магазинчик</h1><p>Открой свой продуктовый магазин. Обслуживай покупателей, пополняй полки и развивай бизнес.</p><button id="start">Открыть магазин</button><small>Версия 0.12.0 · сохранение на устройстве</small></div></div><div id="error" hidden>Не удалось загрузить 3D-движок. Проверьте интернет и обновите страницу.</div><script type="module">
+.deptHeading{margin:12px 0 3px;color:#cbe6ad;font-size:13px;letter-spacing:.03em}
+</style></head><body><div id="world"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">МОЙ МАГАЗИНЧИК <span class="muted">v0.13.0</span></div><div class="money" id="money">0 ₽</div><div class="clockLine" id="gameClock">День 1 · 08:00</div><div class="stats"><div><span class="muted">Товары</span><b id="stock">30/40</b></div><div><span class="muted">Продажи</span><b id="sales">0</b></div><div><span class="muted">Покупатели</span><b id="customers">0</b></div><div><span class="muted">Валовая прибыль</span><b id="profit">0 ₽</b></div></div></div><div class="controls"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="rotate" aria-label="Повернуть">↻</button><button id="resetCam" aria-label="Сброс камеры">⌂</button></div></div><div id="checkoutInfo" class="checkoutInfo" aria-live="polite">Ожидаем покупателей</div><div id="receiptPanel" class="receiptPanel" hidden><div class="receiptTitle"><b>КАССА 01</b><span id="receiptStage"></span></div><div id="receiptItems"></div><div class="receiptTotal"><span>К оплате</span><b id="receiptTotal">0 ₽</b></div></div><div class="hint">Товары на ленте → сканирование → оплата → упаковка</div><div class="bottom"><div class="panel actions"><button id="sell" disabled>Касса: нет покупателя</button><button class="secondary" id="restock">📦 Ассортимент</button><button class="secondary" id="staffButton">👥 Персонал</button><button class="secondary" id="buildButton">🏗 Строительство</button><button class="secondary" id="financeButton">📊 Экономика</button><button class="secondary" id="upgrade">Улучшить кассу · 600 ₽</button></div></div></div><div class="toast" id="toast"></div><div id="inventory" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="invTitle"><div class="invHead"><h2 id="invTitle">Ассортимент · 21 товар</h2><button id="closeInventory" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Выручка</small><b id="invRevenue">0 ₽</b></div><div><small>Себестоимость продаж</small><b id="invCogs">0 ₽</b></div><div><small>Валовая прибыль</small><b id="invProfit">0 ₽</b></div></div><div class="supplySummary"><b id="deliveryStatus">Нет поставок</b><div id="deliveryDetail" class="muted"></div><button id="unloadButton" disabled>Разгрузить грузовик</button></div><div id="categoryRows"></div><p class="muted">Заказ оплачивается сразу. Товар прибывает на грузовике, после разгрузки хранится на складе. Кнопка «На полку» запускает перенос коробки. Грузчик заказывает и разгружает, работник зала пополняет полки. Закройте меню, чтобы запущенная работа продолжалась. Прибыль = выручка минус себестоимость продаж.</p></section></div><div id="staffModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="staffTitle"><div class="invHead"><h2 id="staffTitle">Персонал магазина</h2><button id="closeStaff" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Расходы на персонал</small><b id="staffExpense">0 ₽</b></div><div><small>Зарплата / мин.</small><b id="staffPayroll">0 ₽</b></div><div><small>Результат после персонала</small><b id="staffResult">0 ₽</b></div></div><div id="staffRows"></div><div class="warehouseLine" id="warehouseLine"></div><p class="muted">Без наёмного кассира игрок сам сканирует товары ожидающего покупателя и принимает оплату. Наём включает первую минуту работы. Зарплата списывается каждые 60 секунд активной игры. При нехватке денег сотрудник приостанавливает работу. Грузчик закупает запас, работник зала переносит его на полки. Закупки оплачиваются из кассы. В открытом меню время игры остановлено.</p></section></div><div id="buildModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="buildTitle"><div class="invHead"><h2 id="buildTitle">Развитие магазина</h2><button id="closeBuild" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Площадь</small><b id="buildArea">165 м²</b></div><div><small>Торговый запас</small><b id="buildCap">70 шт.</b></div><div><small>Кассы</small><b id="buildRegisters">1</b></div></div><div id="buildRows"></div><p class="muted">Оборудование устанавливается в заранее отведённых местах. Новая площадь не включает товар: наполните полки через ассортимент или персонал. Вторая касса — самообслуживание, не требует отдельного сотрудника.</p></section></div><div id="financeModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="financeTitle"><div class="invHead"><h2 id="financeTitle">Экономика магазина</h2><button id="closeFinance" aria-label="Закрыть">✕</button></div><div class="financeGrid"><div>Выручка<b id="finRevenue"></b></div><div>Себестоимость проданного<b id="finCogs"></b></div><div>Персонал<b id="finStaff"></b></div><div>Аренда и коммунальные<b id="finBills"></b></div><div>Операционный результат<b id="finNet"></b></div><div>Развитие и оборудование<b id="finCapital"></b></div><div>Долг по платежам<b id="finDebt"></b></div><div>Репутация<b id="finRep"></b></div></div><p class="muted" id="finSchedule"></p><button id="payDebt" class="secondary" style="background:#45635b;border-radius:8px;padding:9px">Погасить задолженность</button><h3>Розничные цены</h3><div id="pricingRows"></div><h3>Отчёты за дни</h3><div id="dayReports"></div><p class="muted">Операционный результат = выручка − себестоимость − расходы на персонал − начисленные обязательные платежи. Покупка оборудования показана отдельно. Старые продажи сохранены, история дней начинается с этой версии. В меню игровое время остановлено.</p></section></div><div id="menu"><div class="intro"><div class="muted">NOVIX · ЭКОНОМИЧЕСКИЙ СИМУЛЯТОР</div><h1>Мой<br>магазинчик</h1><p>Открой свой продуктовый магазин. Обслуживай покупателей, пополняй полки и развивай бизнес.</p><button id="start">Открыть магазин</button><small>Версия 0.13.0 · сохранение на устройстве</small></div></div><div id="error" hidden>Не удалось загрузить 3D-движок. Проверьте интернет и обновите страницу.</div><script type="module">
 const $=id=>document.getElementById(id);
 let T;
 try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){$('error').hidden=false;throw e}
@@ -107,59 +108,98 @@ for(const z of [-3.6,-.4,2.7]){
  box(.18,.075,1.85,-7.21,3.43,z,metal,scene,false);box(.15,.045,1.76,-7.15,3.38,z,entryLight,scene,false)
 }
 box(14.7,.14,.08,0,.78,-5.32,green,scene,false);box(.08,.14,10.7,-7.32,.78,0,green,scene,false);
-const categories=[
- {name:'Бакалея',icon:'🌾',cost:35,price:79,cap:10},
- {name:'Напитки',icon:'🥤',cost:28,price:69,cap:10},
- {name:'Снеки',icon:'🍪',cost:25,price:59,cap:10},
- {name:'Молочные продукты',icon:'🥛',cost:45,price:95,cap:10},
- {name:'Мороженое',icon:'🍦',cost:40,price:89,cap:10},
- {name:'Овощи и фрукты',icon:'🍎',cost:30,price:65,cap:10},
- {name:'Выпечка',icon:'🥖',cost:20,price:49,cap:10}
+// Each index now identifies a specific SKU. Group is the physical department.
+const departments=['Бакалея','Напитки','Снеки','Молочные и яйца','Заморозка','Овощи и фрукты','Выпечка'];
+const legacyPrices=[79,69,59,95,89,65,49];
+const catalog=[
+ ['rice','Рис','🌾',0,35,79,0xd4b26b,'pouch','900 г'],
+ ['pasta','Макароны','🍝',0,28,65,0xd09a48,'pouch','450 г'],
+ ['buckwheat','Гречка','🌾',0,42,89,0x92724d,'pouch','800 г'],
+ ['water','Вода','💧',1,20,45,0x518cae,'bottle','500 мл'],
+ ['juice','Апельсиновый сок','🧃',1,40,89,0xd78b33,'carton','1 л'],
+ ['cola','Кола','🥤',1,32,75,0x993c36,'bottle','500 мл'],
+ ['chocolate','Шоколад','🍫',2,35,79,0x76513b,'bar','90 г'],
+ ['chips','Чипсы','🍟',2,30,69,0xb85b36,'pouch','100 г'],
+ ['cookies','Печенье','🍪',2,25,59,0xb8905a,'bar','180 г'],
+ ['milk','Молоко','🥛',3,45,95,0x749bb0,'carton','1 л'],
+ ['eggs','Яйца','🥚',3,65,129,0xa9a087,'eggs','10 шт.'],
+ ['yogurt','Йогурт','🥛',3,28,59,0xbb6d8b,'cup','150 г'],
+ ['vanilla','Ванильное мороженое','🍦',4,35,79,0xd8bc80,'cup','100 г'],
+ ['berry','Ягодное мороженое','🍦',4,40,89,0xb96e8e,'cup','100 г'],
+ ['frozen','Замороженные овощи','🥦',4,48,105,0x5d8652,'pouch','400 г'],
+ ['apple','Яблоки','🍎',5,30,65,0xb34339,'fruit','1 шт.'],
+ ['orange','Апельсины','🍊',5,35,75,0xe29b38,'fruit','1 шт.'],
+ ['tomato','Помидоры','🍅',5,32,69,0xb9523b,'fruit','1 шт.'],
+ ['bread','Хлеб','🍞',6,20,49,0xb18249,'loaf','400 г'],
+ ['baguette','Багет','🥖',6,25,59,0xc49150,'baguette','250 г'],
+ ['croissant','Круассан','🥐',6,23,55,0xd0a367,'croissant','1 шт.']
 ];
+const categories=catalog.map(([id,name,icon,group,cost,price,color,shape,size],i)=>({id,name,icon,group,cost,price,color,shape,size,cap:i%3===0?4:3}));
+const skuFor=(group,variant)=>group*3+(variant%3);
+const groupCap=(total,i)=>Math.floor(total/3)+(i%3<total%3?1:0);
 const products=[],palette=[0xb44c42,0xe1b84f,0x4c7663,0xe9e5db,0x527eab,0xc58a60,0x7d6554];let seed=48;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 // Shared procedural product packaging, created once per product type.
 const packCache=new Map();
 const productNames=['ТОМАТЫ','КРУПА','ЧАЙ','МОЛОКО','ВОДА','СОК','КОФЕ'];
 const drinkNames=['ЯГОДЫ','ЛИМОН','МЯТА','МОЛОКО','ВОДА','ПЕРСИК','КОФЕ'];
 function packMaterial(i,drink=false){
- const n=((i%7)+7)%7,key=n+':'+drink;if(packCache.has(key))return packCache.get(key);
+ const n=i,sku=categories[n],key=sku.id;if(packCache.has(key))return packCache.get(key);
  const c=document.createElement('canvas');c.width=128;c.height=192;const a=c.getContext('2d');
- const color='#'+palette[n].toString(16).padStart(6,'0');
+ const color='#'+sku.color.toString(16).padStart(6,'0');
  a.fillStyle=color;a.fillRect(0,0,128,192);
  a.fillStyle='#f6f1e4';a.fillRect(0,32,128,112);
  a.fillStyle=color;a.fillRect(8,41,112,3);a.fillRect(8,132,112,3);
  a.fillStyle='#283631';a.textAlign='center';a.font='bold 13px Arial';a.fillText('MARKET',64,58);
- a.font='bold 16px Arial';a.fillText((drink?drinkNames:productNames)[n],64,78,118);
+ a.font='bold 15px Arial';a.fillText(sku.name.toUpperCase(),64,78,118);
  const grad=a.createLinearGradient(0,30,128,160);grad.addColorStop(0,'#ffffff25');grad.addColorStop(.55,'#ffffff00');grad.addColorStop(1,'#00000023');a.fillStyle=grad;a.fillRect(0,0,128,192);
  a.fillStyle=color;for(let j=0;j<3;j++){a.beginPath();a.ellipse(44+j*18,106+(j%2)*6,12,10,-.3,0,Math.PI*2);a.fill()}
  a.fillStyle='#ffffff70';a.beginPath();a.ellipse(43,102,4,2,-.4,0,Math.PI*2);a.fill();
  a.fillStyle='#44574b';a.font='8px Arial';a.fillText('ОТБОРНОЕ КАЧЕСТВО',64,130);
- a.fillStyle='#ffffff';a.font='11px Arial';a.fillText(drink?'500 мл':'250 г',64,166);
+ a.fillStyle='#ffffff';a.font='11px Arial';a.fillText(sku.size,64,166);
  a.fillStyle='#f8f6ed';a.fillRect(92,172,26,13);a.fillStyle='#24302c';
  for(let b=0;b<10;b++)a.fillRect(94+b*2,174,b%3===0?2:1,9);
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
- const m=new T.MeshStandardMaterial({map:t,roughness:drink?.32:.68});packCache.set(key,m);return m
+ const m=new T.MeshStandardMaterial({map:t,roughness:sku.shape==='bottle'?.32:.68});packCache.set(key,m);return m
 }
 const sharedProductGeos={carton:new T.BoxGeometry(.18,.25,.16),bottle:new T.CylinderGeometry(.065,.083,.24,10),cap:new T.CylinderGeometry(.044,.044,.042,10),neck:new T.CylinderGeometry(.044,.063,.042,10)};
 function productMesh(geo,material,y,g){const o=new T.Mesh(geo,material);o.position.y=y;o.castShadow=false;o.receiveShadow=true;g.add(o);return o}
-function item(x,y,z,parent,i,mode,category){const g=new T.Group();g.position.set(x,y,z);parent.add(g);let col=palette[i%palette.length],m=mat(col),strip=mat(i%2?0xf5ebd6:0xeeeef1);if(mode===1){productMesh(sharedProductGeos.bottle,packMaterial(i,true),.12,g);productMesh(sharedProductGeos.neck,m,.26,g);productMesh(sharedProductGeos.cap,strip,.30,g)}else{productMesh(sharedProductGeos.carton,packMaterial(i),.125,g)}g.userData.category=category;products.push(g)}
+const skuGeos={
+ box:new T.BoxGeometry(1,1,1),sphere:new T.SphereGeometry(1,12,8),cylinder:new T.CylinderGeometry(1,1,1,12),cup:new T.CylinderGeometry(1,.73,1,12),pouch:new T.SphereGeometry(1,10,8)
+};
+function skuPart(g,geo,m,x,y,z,sx,sy,sz){const o=new T.Mesh(skuGeos[geo],m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=false;o.receiveShadow=true;g.add(o);return o}
+function skuModel(index,parent,x=0,y=0,z=0){
+ const s=categories[index],g=new T.Group();g.position.set(x,y,z);parent.add(g);
+ const printed=packMaterial(index),solid=mat(s.color),cream=mat(0xe9e1d0),cap=mat(0xe8e8df);
+ const p=(geo,m,x,y,z,sx,sy,sz)=>skuPart(g,geo,m,x,y,z,sx,sy,sz);
+ if(s.shape==='bottle'){p('cylinder',printed,0,.12,0,.071,.24,.071);p('sphere',solid,0,.233,0,.071,.036,.071);p('cylinder',solid,0,.27,0,.038,.045,.038);p('cylinder',cap,0,.299,0,.043,.028,.043)}
+ else if(s.shape==='carton'){p('box',printed,0,.127,0,.16,.254,.13);p('box',cap,0,.257,0,.145,.018,.12);p('cylinder',cap,.04,.274,0,.027,.026,.027)}
+ else if(s.shape==='pouch'){p('pouch',printed,0,.125,0,.092,.125,.043);p('box',solid,0,.245,0,.16,.018,.05);p('box',solid,0,.014,0,.16,.018,.05)}
+ else if(s.shape==='bar'){p('box',printed,0,.075,0,.19,.15,.043)}
+ else if(s.shape==='cup'){p('cup',printed,0,.073,0,.083,.146,.083);p('cylinder',cap,0,.151,0,.09,.015,.09)}
+ else if(s.shape==='eggs'){p('box',solid,0,.038,0,.20,.076,.13);for(let i=0;i<5;i++)for(let j=0;j<2;j++)p('sphere',cream,-.08+i*.04,.078,-.031+j*.062,.024,.036,.026)}
+ else if(s.shape==='fruit'){p('sphere',solid,0,.085,0,.085,.081,.084);p('cylinder',mat(0x53643b),0,.169,0,.012,.027,.012)}
+ else if(s.shape==='loaf'||s.shape==='baguette'){const length=s.shape==='baguette'?.15:.105;p('sphere',solid,0,.07,0,.078,.07,length);for(let j=0;j<3;j++)p('box',mat(0xe1bd83),0,.126,-length*.50+j*length*.50,.085,.009,.014).rotation.y=.35}
+ else {for(let j=0;j<3;j++)p('sphere',solid,-.06+j*.06,.047,Math.abs(j-1)*.025,.052,.047,.06)}
+ g.userData.category=index;return g
+}
+function item(x,y,z,parent,i,mode,group){const g=skuModel(skuFor(group,i),parent,x,y,z);products.push(g)}
 const shelfBackCanvas=document.createElement('canvas');shelfBackCanvas.width=256;shelfBackCanvas.height=128;const sb=shelfBackCanvas.getContext('2d');sb.fillStyle='#a5ada9';sb.fillRect(0,0,256,128);sb.fillStyle='#646e6a';for(let j=6;j<128;j+=12)for(let k=6;k<256;k+=12){sb.beginPath();sb.arc(k,j,1.3,0,Math.PI*2);sb.fill()}const shelfBackTex=new T.CanvasTexture(shelfBackCanvas);shelfBackTex.colorSpace=T.SRGBColorSpace;const shelfBack=new T.MeshStandardMaterial({map:shelfBackTex,roughness:.65,metalness:.2});
-const priceStrips=categories.map(c=>{
+const priceStrips=departments.map(c=>{
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=32;const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
  return {canvas,texture,material:new T.MeshStandardMaterial({map:texture,roughness:.7})}
 });
 function drawPriceStrips(){
- priceStrips.forEach((s,i)=>{const pc=s.canvas.getContext('2d');pc.fillStyle='#e7e8df';pc.fillRect(0,0,512,32);for(let j=0;j<8;j++){let x=j*64;pc.fillStyle='#fff';pc.fillRect(x+5,3,54,26);pc.fillStyle='#2d3430';pc.font='bold 12px Arial';pc.fillText(sellPrice(i)+' ₽',x+8,15);for(let k=0;k<12;k++)pc.fillRect(x+9+k*2,20,1,5)}s.texture.needsUpdate=true});
+ priceStrips.forEach((s,i)=>{const pc=s.canvas.getContext('2d');pc.fillStyle='#e7e8df';pc.fillRect(0,0,512,32);for(let j=0;j<8;j++){let x=j*64;pc.fillStyle='#fff';pc.fillRect(x+5,3,54,26);pc.fillStyle='#2d3430';pc.font='bold 12px Arial';pc.fillText(sellPrice(skuFor(i,j))+' ₽',x+8,15);for(let k=0;k<12;k++)pc.fillRect(x+9+k*2,20,1,5)}s.texture.needsUpdate=true});
 }
-function shelf(x,z,category){const g=new T.Group();g.position.set(x,.23,z);scene.add(g);box(3.35,.17,1.10,0,.085,0,dark,g);box(3.3,1.9,.09,0,1.02,0,shelfBack,g);box(3.23,.09,1.04,0,.14,0,metal,g);for(const sx of [-1.6,1.6])box(.075,2.05,1.02,sx,1.08,0,metal,g);for(let l=0;l<4;l++){let y=.18+l*.49;box(3.25,.075,1.08,0,y,0,white,g);for(const side of [-1,1]){box(3.25,.075,.035,0,y+.045,side*.54,priceStrips[category].material,g,false);for(let i=0;i<13;i++){let px=-1.42+i*.235;item(px,y+.04,side*.32,g,l*3+Math.floor(i/3),category%2,category);if(i%4===0)box(.025,.19,.025,px,y+.15,side*.49,metal,g,false)}}}box(3.3,.16,1.07,0,2.1,0,green,g);for(const s of [-1,1]){box(.10,.12,.98,s*1.52,.06,0,rubber,g);box(.08,1.87,.04,s*1.61,1.02,.52,metal,g,false);box(.08,1.87,.04,s*1.61,1.02,-.52,metal,g,false)}label(category===0?'БАКАЛЕЯ':category===1?'НАПИТКИ':'СНЕКИ',2.65,.18,0,2.11,.55,g)}
+function shelf(x,z,category){const g=new T.Group();g.position.set(x,.23,z);scene.add(g);box(3.35,.17,1.10,0,.085,0,dark,g);box(3.3,1.9,.09,0,1.02,0,shelfBack,g);box(3.23,.09,1.04,0,.14,0,metal,g);for(const sx of [-1.6,1.6])box(.075,2.05,1.02,sx,1.08,0,metal,g);for(let l=0;l<4;l++){let y=.18+l*.49;box(3.25,.075,1.08,0,y,0,white,g);for(const side of [-1,1]){box(3.25,.075,.035,0,y+.045,side*.54,priceStrips[category].material,g,false);for(let i=0;i<13;i++){let px=-1.42+i*.235;item(px,y+.04,side*.32,g,Math.floor(i/4),category%2,category);if(i%4===0)box(.025,.19,.025,px,y+.15,side*.49,metal,g,false)}}}box(3.3,.16,1.07,0,2.1,0,green,g);for(const s of [-1,1]){box(.10,.12,.98,s*1.52,.06,0,rubber,g);box(.08,1.87,.04,s*1.61,1.02,.52,metal,g,false);box(.08,1.87,.04,s*1.61,1.02,-.52,metal,g,false)}label(category===0?'БАКАЛЕЯ':category===1?'НАПИТКИ':'СНЕКИ',2.65,.18,0,2.11,.55,g)}
 shelf(-4.4,-1.8,0);shelf(.0,-1.8,1);shelf(-4.4,1.5,2);
-const coldLight=new T.MeshStandardMaterial({color:0xe9fbff,emissive:0xa8deed,emissiveIntensity:.8,roughness:.35});function fridge(x){const g=new T.Group();g.position.set(x,.23,-4.67);scene.add(g);box(2.4,2.7,.85,0,1.35,0,dark,g);box(2.22,2.4,.06,0,1.45,.46,white,g);box(2.1,.035,.035,0,2.39,.75,coldLight,g,false);for(let k=0;k<15;k++)box(.105,.025,.012,-1.02+k*.145,.12,.445,metal,g,false);for(const s of [-1,1])box(.027,2.06,.027,s*1.03,1.37,.74,coldLight,g,false);for(let i=0;i<4;i++){let y=.35+i*.5;box(2.15,.055,.6,0,y,.38,white,g);box(2.15,.055,.025,0,y+.025,.69,priceStrips[3].material,g,false);for(let j=0;j<10;j++)item(-.97+j*.21,y+.035,.54,g,j+i,1,3)}for(let i=0;i<2;i++){let x=-.55+i*1.1;box(1.04,2.1,.03,x,1.42,.78,glass,g,false);box(.055,2.1,.06,x-.54,1.42,.8,metal,g);box(.055,2.1,.06,x+.54,1.42,.8,metal,g);box(.045,.45,.07,x+.40,1.35,.85,metal,g);box(1.04,.05,.06,x,2.46,.8,metal,g);box(1.04,.05,.06,x,.38,.8,metal,g)}box(2.4,.25,.82,0,2.57,.14,green,g);box(.26,.09,.012,.88,.18,.45,dark,g,false);label('4°C',.23,.08,.88,.18,.463,g,'#233c36','#b0f4dc');label('МОЛОЧНЫЕ',2.18,.19,0,2.57,.58,g)}
+const coldLight=new T.MeshStandardMaterial({color:0xe9fbff,emissive:0xa8deed,emissiveIntensity:.8,roughness:.35});function fridge(x){const g=new T.Group();g.position.set(x,.23,-4.67);scene.add(g);box(2.4,2.7,.85,0,1.35,0,dark,g);box(2.22,2.4,.06,0,1.45,.46,white,g);box(2.1,.035,.035,0,2.39,.75,coldLight,g,false);for(let k=0;k<15;k++)box(.105,.025,.012,-1.02+k*.145,.12,.445,metal,g,false);for(const s of [-1,1])box(.027,2.06,.027,s*1.03,1.37,.74,coldLight,g,false);for(let i=0;i<4;i++){let y=.35+i*.5;box(2.15,.055,.6,0,y,.38,white,g);box(2.15,.055,.025,0,y+.025,.69,priceStrips[3].material,g,false);for(let j=0;j<10;j++)item(-.97+j*.21,y+.035,.54,g,Math.floor(j/3),1,3)}for(let i=0;i<2;i++){let x=-.55+i*1.1;box(1.04,2.1,.03,x,1.42,.78,glass,g,false);box(.055,2.1,.06,x-.54,1.42,.8,metal,g);box(.055,2.1,.06,x+.54,1.42,.8,metal,g);box(.045,.45,.07,x+.40,1.35,.85,metal,g);box(1.04,.05,.06,x,2.46,.8,metal,g);box(1.04,.05,.06,x,.38,.8,metal,g)}box(2.4,.25,.82,0,2.57,.14,green,g);box(.26,.09,.012,.88,.18,.45,dark,g,false);label('4°C',.23,.08,.88,.18,.463,g,'#233c36','#b0f4dc');label('МОЛОЧНЫЕ',2.18,.19,0,2.57,.58,g)}
 fridge(-5.3);fridge(-2.5);
-const freezer=new T.Group();freezer.position.set(.9,.23,-4.55);scene.add(freezer);box(2.8,.92,1.18,0,.46,0,white,freezer);box(2.63,.045,1.05,0,.96,0,glass,freezer,false);box(.06,.08,1.12,0,.98,0,metal,freezer);for(let j=0;j<8;j++){const o=box(.26,.12,.43,-1.15+j*.32,.93,0,packMaterial(j),freezer,false);o.userData.category=4;products.push(o)}label('МОРОЖЕНОЕ',2.2,.23,0,.53,.6,freezer);
-function produce(x,z){const g=new T.Group();g.position.set(x,.23,z);scene.add(g);box(2.3,.7,1.1,0,.35,0,wood,g);for(let i=0;i<3;i++){box(.72,.12,.9,-.75+i*.75,.76,0,mat(0x524733),g);for(let a=0;a<4;a++)for(let b=0;b<3;b++){const o=new T.Mesh(new T.SphereGeometry(.105,10,8),mat([0xa63d30,0x8d9f3b,0xe5a344][i]));o.position.set(-1.0+i*.75+a*.16,.89,-.29+b*.25);o.castShadow=true;g.add(o);o.userData.category=5;products.push(o)}}label('ОВОЩИ И ФРУКТЫ',2.1,.22,0,.39,.56,g)}
+const freezer=new T.Group();freezer.position.set(.9,.23,-4.55);scene.add(freezer);box(2.8,.92,1.18,0,.46,0,white,freezer);box(2.63,.045,1.05,0,.96,0,glass,freezer,false);box(.06,.08,1.12,0,.98,0,metal,freezer);for(let j=0;j<8;j++){const o=skuModel(skuFor(4,j),freezer,-1.15+j*.32,.94,0);products.push(o)}label('МОРОЖЕНОЕ',2.2,.23,0,.53,.6,freezer);
+function produce(x,z){const g=new T.Group();g.position.set(x,.23,z);scene.add(g);box(2.3,.7,1.1,0,.35,0,wood,g);for(let i=0;i<3;i++){box(.72,.12,.9,-.75+i*.75,.76,0,mat(0x524733),g);for(let a=0;a<4;a++)for(let b=0;b<3;b++){const o=skuModel(skuFor(5,i),g,-1.0+i*.75+a*.16,.79,-.29+b*.25);products.push(o)}}label('ОВОЩИ И ФРУКТЫ',2.1,.22,0,.39,.56,g)}
 produce(-4.4,3.65);
 // Bakery and impulse-buy displays occupy unused perimeter, not walking aisles.
-function bakery(){const g=new T.Group();g.position.set(-6.77,.23,.55);g.rotation.y=Math.PI/2;scene.add(g);box(2.5,1.7,.67,0,.85,0,wood,g);for(let k=0;k<3;k++){let y=.33+k*.49;box(2.42,.09,.75,0,y,.17,mat(0xb69b77),g);for(let i=0;i<6;i++){const o=new T.Mesh(new T.SphereGeometry(1,12,8),mat([0xb88144,0xd19c55,0xa46e38][(k+i)%3]));o.scale.set(.15,.10,.27);o.position.set(-1+i*.40,y+.14,.26);o.rotation.y=(i%2?.2:-.2);o.receiveShadow=true;g.add(o);o.userData.category=6;products.push(o)}}box(2.5,.20,.72,0,1.83,.05,green,g);label('СВЕЖИЙ ХЛЕБ',2.30,.16,0,1.83,.42,g)}
+function bakery(){const g=new T.Group();g.position.set(-6.77,.23,.55);g.rotation.y=Math.PI/2;scene.add(g);box(2.5,1.7,.67,0,.85,0,wood,g);for(let k=0;k<3;k++){let y=.33+k*.49;box(2.42,.09,.75,0,y,.17,mat(0xb69b77),g);for(let i=0;i<6;i++){const o=skuModel(skuFor(6,k),g,-1+i*.40,y+.08,.26);o.rotation.y=(i%2?.2:-.2);products.push(o)}}box(2.5,.20,.72,0,1.83,.05,green,g);label('СВЕЖИЙ ХЛЕБ',2.30,.16,0,1.83,.42,g)}
 bakery();
 function checkoutBaskets(){for(let k=0;k<4;k++){const g=new T.Group();g.position.set(5.85,.30+k*.09,4.2);scene.add(g);box(.46,.045,.30,0,0,0,green,g,false);for(const s of [-1,1]){box(.035,.18,.32,s*.22,.09,0,green,g,false);box(.46,.18,.035,0,.09,s*.15,green,g,false)}box(.34,.03,.025,0,.20,0,metal,g,false)}}checkoutBaskets();
 
@@ -305,7 +345,7 @@ function animatePerson(p,dt,walking){
  p.head.rotation.y=T.MathUtils.lerp(p.head.rotation.y,walking?0:.09*Math.sin(f),1-Math.exp(-dt*4));
 }
 const cashier=person(4.05,1.75,0x345d50,true);cashier.g.rotation.y=-Math.PI/2;
-const saveKey='myShop-v2';
+const saveKey='myShop-v3';
 const roles=[
  {name:'Кассир',icon:'💳',hire:250,wage:45,upgrade:350,desc:'Самостоятельно сканирует товары и принимает оплату у покупателей. Без кассира обслуживает игрок.'},
  {name:'Грузчик',icon:'📦',hire:180,wage:30,upgrade:260,desc:'Заказывает товары у поставщика и разгружает прибывший грузовик.'},
@@ -325,10 +365,32 @@ const totalCapacity=()=>categories.reduce((n,c)=>n+c.cap,0);
 function distribute(n){const result=categories.map(()=>0);for(let j=0;j<Math.min(totalCapacity(),Math.max(0,Math.floor(n)));j++)result[j%categories.length]++;return result}
 function num(v,def=0){return Number.isFinite(v)?Math.max(0,Math.floor(v)):def}
 let state={money:500,inventory:distribute(30),sales:0,level:1,revenue:0,cogs:0,staff:freshStaff(),warehouse:categories.map(()=>0),staffExpense:0,buildings:freshBuildings(),buildExpense:0,pending:categories.map(()=>0),orders:[]};
+function splitLegacy(values,capacity){
+ const result=categories.map(()=>0);
+ for(let group=0;group<7;group++){
+  let left=num(values?.[group]);for(let k=0;left>0&&k<60;k++){const i=skuFor(group,k);if(result[i]<capacity(i)){result[i]++;left--}}
+ }
+ return result
+}
+function migrateLegacy(saved){
+ const cap=i=>groupCap(10+((categories[i].group<3&&saved.buildings?.shelf)||(categories[i].group===3&&saved.buildings?.fridge)?10:0),i);
+ const reserve=i=>groupCap(saved.buildings?.warehouse?20:10,i);
+ const inventory=splitLegacy(Array.from({length:7},(_,i)=>num(saved.inventory?.[i])+num(saved.pending?.[i])),cap);
+ const warehouse=splitLegacy(saved.warehouse,reserve),used=warehouse.slice(),orders=[];
+ for(const o of saved.orders||[]){if(!o||!Number.isInteger(o.category)||o.category<0||o.category>6)continue;let left=num(o.qty);for(let j=0;j<3&&left;j++){const i=skuFor(o.category,j),q=Math.min(left,Math.max(0,reserve(i)-used[i]));if(q){orders.push({category:i,qty:q});used[i]+=q;left-=q}}}
+ const economy=saved.economy?{...saved.economy,prices:categories.map(c=>Math.round(c.price*num(saved.economy.prices?.[c.group],legacyPrices[c.group])/legacyPrices[c.group]))}:undefined;
+ return {...saved,inventory,warehouse,orders,pending:categories.map(()=>0),economy}
+}
+let sourceSave=null;
 try{
- const saved=JSON.parse(localStorage.getItem(saveKey));
+ sourceSave=JSON.parse(localStorage.getItem(saveKey));
+ if(!sourceSave){const legacy=JSON.parse(localStorage.getItem('myShop-v2'));if(legacy&&Array.isArray(legacy.inventory)&&legacy.inventory.length===7)sourceSave=migrateLegacy(legacy)}
+ const saved=sourceSave;
  if(saved&&Array.isArray(saved.inventory)&&saved.inventory.length===categories.length){
-  state={money:num(saved.money,500),inventory:saved.inventory.map((v,i)=>Math.min(20,num(v))),sales:num(saved.sales),level:Math.max(1,num(saved.level,1)),revenue:num(saved.revenue),cogs:num(saved.cogs),staff:freshStaff(),warehouse:categories.map(()=>0),staffExpense:num(saved.staffExpense),buildings:freshBuildings(),buildExpense:num(saved.buildExpense),pending:categories.map(()=>0),orders:[]};if(Array.isArray(saved.orders))state.orders=saved.orders.slice(0,100).filter(o=>o&&Number.isInteger(o.category)&&o.category>=0&&o.category<categories.length&&Number.isFinite(o.qty)&&o.qty>0).map(o=>({category:o.category,qty:Math.min(20,num(o.qty))}));if(Array.isArray(saved.staff))state.staff=roles.map((_,i)=>{const a=saved.staff[i]||{};return {level:Math.min(5,num(a.level)),left:Math.min(60,Number.isFinite(a.left)?Math.max(0,a.left):0),cool:Math.min(30,Number.isFinite(a.cool)?Math.max(0,a.cool):0)}});if(Array.isArray(saved.warehouse))state.warehouse=categories.map((_,i)=>Math.min(20,num(saved.warehouse[i])));if(saved.buildings&&typeof saved.buildings==='object'){state.buildings=Object.fromEntries(buildOptions.map(o=>[o.id,saved.buildings[o.id]===true]));if(!state.buildings.annex)state.buildings=freshBuildings()}if(Array.isArray(saved.pending))state.inventory=state.inventory.map((v,i)=>Math.min(20,v+num(saved.pending[i])))
+  state={money:num(saved.money,500),inventory:saved.inventory.map((v,i)=>num(v)+num(saved.pending?.[i])),sales:num(saved.sales),level:Math.max(1,num(saved.level,1)),revenue:num(saved.revenue),cogs:num(saved.cogs),staff:freshStaff(),warehouse:categories.map((_,i)=>num(saved.warehouse?.[i])),staffExpense:num(saved.staffExpense),buildings:freshBuildings(),buildExpense:num(saved.buildExpense),pending:categories.map(()=>0),orders:[]};
+  if(Array.isArray(saved.orders))state.orders=saved.orders.slice(0,200).filter(o=>o&&Number.isInteger(o.category)&&o.category>=0&&o.category<categories.length&&Number.isFinite(o.qty)&&o.qty>0).map(o=>({category:o.category,qty:num(o.qty)}));
+  if(Array.isArray(saved.staff))state.staff=roles.map((_,i)=>{const a=saved.staff[i]||{};return {level:Math.min(5,num(a.level)),left:Math.min(60,Number.isFinite(a.left)?Math.max(0,a.left):0),cool:Math.min(30,Number.isFinite(a.cool)?Math.max(0,a.cool):0)}});
+  if(saved.buildings&&typeof saved.buildings==='object'){state.buildings=Object.fromEntries(buildOptions.map(o=>[o.id,saved.buildings[o.id]===true]));if(!state.buildings.annex)state.buildings=freshBuildings()}
  }else{
   const old=JSON.parse(localStorage.getItem('myShop-v1'));
   if(old&&Number.isFinite(old.money)&&Number.isFinite(old.stock)){state.money=num(old.money);state.inventory=distribute(old.stock);state.sales=num(old.sales);state.level=Math.max(1,num(old.level,1))}
@@ -337,7 +399,7 @@ try{
 // Economy migration preserves the original save and initializes only new fields.
 const economyDefaults=()=>({day:1,minute:480,prices:categories.map(c=>c.price),reputation:75,bills:0,debt:0,capital:0,visits:0,satisfied:0,missed:0,reports:[],baseline:[state.revenue,state.cogs,state.staffExpense,0]});
 state.economy=economyDefaults();
-try{const old=JSON.parse(localStorage.getItem(saveKey))?.economy;if(old){
+try{const old=sourceSave?.economy;if(old){
  const e=state.economy;e.day=Math.max(1,num(old.day,1));e.minute=Number.isFinite(old.minute)?Math.max(0,Math.min(1439.999,old.minute)):480;
  e.prices=categories.map((c,i)=>Math.max(c.cost,Math.min(c.price*3,num(old.prices?.[i],c.price))));
  e.reputation=Math.max(0,Math.min(100,num(old.reputation,75)));e.bills=num(old.bills);e.debt=Math.min(e.bills,num(old.debt));e.capital=num(old.capital);e.visits=num(old.visits);e.satisfied=num(old.satisfied);e.missed=num(old.missed);
@@ -347,10 +409,10 @@ try{const old=JSON.parse(localStorage.getItem(saveKey))?.economy;if(old){
 const shoppers=[],queues=[[],[]];let running=false,lastSpawn=0,toastUntil=0,inventoryOpen=false,staffOpen=false,buildOpen=false,financeOpen=false,shownLevel='';
 const registers=[register];const built=new Set();
 function updateCapacity(){
- categories.forEach((c,i)=>c.cap=10+((i<3&&state.buildings.shelf)||(i===3&&state.buildings.fridge)?10:0));
+ categories.forEach((c,i)=>c.cap=groupCap(10+((c.group<3&&state.buildings.shelf)||(c.group===3&&state.buildings.fridge)?10:0),i));
  reserveCap=state.buildings.warehouse?20:10;
  state.inventory=state.inventory.map((v,i)=>Math.min(categories[i].cap,v));
- state.warehouse=state.warehouse.map(v=>Math.min(reserveCap,v));
+ state.warehouse=state.warehouse.map((v,i)=>Math.min(groupCap(reserveCap,i),v));
 }
 function makeAnnex(){
  eastDecor.forEach(o=>o.position.x+=6);
@@ -417,7 +479,7 @@ const demand=i=>Math.max(.15,Math.min(1,1.15-(sellPrice(i)/categories[i].price-1
 const dailyBill=()=>state.buildings.annex?145:95;
 const shopOpen=()=>state.economy.minute>=480&&state.economy.minute<1320;
 function priceChange(i,delta){const c=categories[i],e=state.economy;e.prices[i]=Math.max(c.cost,Math.min(c.price*3,e.prices[i]+delta));sync()}
-const pricingNodes=categories.map((c,i)=>{
+const pricingNodes=categories.map((c,i)=>{if(i%3===0){const heading=document.createElement('h4');heading.className='deptHeading';heading.textContent=departments[c.group];$('pricingRows').appendChild(heading)}
  const row=document.createElement('div');row.className='pricingRow';row.innerHTML='<div><b>'+c.icon+' '+c.name+'</b><small class="market"></small><small class="demand"></small></div><div class="priceControls"><button aria-label="Снизить цену">−</button><b class="price"></b><button aria-label="Повысить цену">+</button></div>';
  $('pricingRows').appendChild(row);const [minus,plus]=row.querySelectorAll('button');minus.onclick=()=>priceChange(i,-5);plus.onclick=()=>priceChange(i,5);
  return {minus,plus,price:row.querySelector('.price'),market:row.querySelector('.market'),demand:row.querySelector('.demand')}
@@ -456,7 +518,7 @@ function upgradeRole(i){const a=state.staff[i],r=roles[i],cost=r.upgrade*a.level
 function fireRole(i){if(!state.staff[i].level)return;state.staff[i]={level:0,left:0,cool:0};sync();toast(roles[i].name+' уволен')}
 function refreshStaff(){
  $('staffExpense').textContent=rub(state.staffExpense);$('staffPayroll').textContent=rub(roles.reduce((n,_,i)=>n+wage(i),0));$('staffResult').textContent=rub(margin()-state.staffExpense);
- $('warehouseLine').textContent='Резервный склад: '+categories.map((c,i)=>c.icon+' '+state.warehouse[i]+'/'+reserveCap).join(' · ');
+ $('warehouseLine').textContent='Резервный склад: '+categories.map((c,i)=>c.icon+' '+state.warehouse[i]+'/'+groupCap(reserveCap,i)).join(' · ');
  roles.forEach((role,i)=>{
   const a=state.staff[i],n=staffNodes[i],cost=role.hire+role.wage;
   n.status.textContent=a.level?'Уровень '+a.level+' / 5 · '+(active(i)?'Работает · '+Math.ceil(a.left)+' сек. до оплаты':'Приостановлен: нет оплаты')+' · '+rub(wage(i))+'/мин.':'Не нанят · '+rub(role.wage)+'/мин.';
@@ -492,10 +554,10 @@ function moveStaff(dt){for(let i=1;i<3;i++){const p=staffModels[i];if(p)p.g.visi
 let staffSaveTimer=0;
 const occupied=i=>state.inventory[i]+state.pending[i];
 const inbound=i=>state.orders.reduce((n,o)=>n+(o.category===i?o.qty:0),0);
-const orderRoom=i=>Math.max(0,reserveCap-state.warehouse[i]-inbound(i));
+const orderRoom=i=>Math.max(0,groupCap(reserveCap,i)-state.warehouse[i]-inbound(i));
 const purchaseQty=i=>Math.min(5,orderRoom(i));
 const fillQty=i=>Math.max(0,Math.min(5,state.warehouse[i],categories[i].cap-occupied(i)));
-const catNodes=categories.map((c,i)=>{
+const catNodes=categories.map((c,i)=>{if(i%3===0){const heading=document.createElement('h4');heading.className='deptHeading';heading.textContent=departments[c.group];$('categoryRows').appendChild(heading)}
  const row=document.createElement('div');row.className='categoryRow';
  row.innerHTML='<div><strong>'+c.icon+' '+c.name+'</strong><small class="count"></small><div class="bar"><i></i></div></div><div><small>Закупка / продажа</small><strong class="prices"></strong><small class="margin"></small></div><button class="buy"></button><button class="fill"></button>';
  $('categoryRows').appendChild(row);const buy=row.querySelector('.buy'),fill=row.querySelector('.fill');
@@ -538,7 +600,7 @@ function lanePositions(lane,i){
 }
 function checkoutProps(p){
  const parent=registers[p.lane],g=new T.Group();parent.add(g);p.checkoutProps=g;
- p.beltItems=p.basket.map((item,i)=>{const m=box(.16,.23,.15,0,1.18,0,packMaterial(item.category,item.category===1||item.category===3),g,false);const point=lanePositions(p.lane,i).in;m.position.set(...point);m.visible=false;return m});
+ p.beltItems=p.basket.map((item,i)=>{const m=skuModel(item.category,g);m.scale.setScalar(.78);const point=lanePositions(p.lane,i).in;m.position.set(...point);m.visible=false;return m});
 }
 function startAction(p,name,duration){p.action=name;p.actionTime=0;p.actionDuration=duration;refreshCheckout()}
 function scanCheckout(lane,manual){
@@ -556,7 +618,7 @@ function settleCheckout(p){
  p.paid=true;state.money+=total;state.revenue+=total;state.cogs+=cost;state.sales+=p.basket.length;state.economy.satisfied++;state.economy.reputation=Math.min(100,state.economy.reputation+1);
  startAction(p,'pack',.8);sync();toast('Чек оплачен: +'+rub(total));return true
 }
-function clearCheckoutProps(p){if(!p.checkoutProps)return;p.checkoutProps.traverse(o=>{if(o.isMesh)o.geometry.dispose()});p.checkoutProps.removeFromParent();p.checkoutProps=null}
+function clearCheckoutProps(p){if(!p.checkoutProps)return;p.checkoutProps.traverse(o=>{if(o.isMesh&&!Object.values(skuGeos).includes(o.geometry))o.geometry.dispose()});p.checkoutProps.removeFromParent();p.checkoutProps=null}
 function finishPacking(p){
  clearCheckoutProps(p);p.basket=[];p.scanned=0;updateBasket(p);p.shoppingBag.visible=true;queues[p.lane].shift();beginExit(p);sync();
 }
@@ -623,18 +685,18 @@ function findPath(sx,sz,tx,tz){
  const route=[pos(start)];for(let i=0;i<nodes.length;i++){const before=i?nodes[i-1]:route[0],n=nodes[i],after=nodes[i+1];if(!after||(n[0]-before[0])!==(after[0]-n[0])||(n[1]-before[1])!==(after[1]-n[1]))route.push(n)}
  return route
 }
-const shelfStops=[[-4.5,-.75,Math.PI], [0,-.75,Math.PI],[-4.5,.50,0],[-4.75,-3.50,Math.PI],[.75,-3.50,Math.PI],[-4.5,2.60,0],[-5.85,.20,-Math.PI/2]];
+const groupStops=[[-4.5,-.75,Math.PI], [0,-.75,Math.PI],[-4.5,.50,0],[-4.75,-3.50,Math.PI],[.75,-3.50,Math.PI],[-4.5,2.60,0],[-5.85,.20,-Math.PI/2]];const shelfStops=categories.map(c=>groupStops[c.group]);
 function routeTo(p,x,z){p.route=findPath(p.g.position.x,p.g.position.z,x,z);p.i=0;return p.route.length>0}
 function moveCustomer(p,dt){while(p.i<p.route.length){const [x,z]=p.route[p.i],dx=x-p.g.position.x,dz=z-p.g.position.z,d=Math.hypot(dx,dz);if(d<.045){p.i++;continue}turnPerson(p,Math.atan2(dx,dz),dt);const step=Math.min(d,dt*p.speed);p.g.position.x+=dx/d*step;p.g.position.z+=dz/d*step;animatePerson(p,dt,true);return false}animatePerson(p,dt,false);return true}
 function updateBasket(p){
  if(!p.bag)return;p.bag.visible=p.basket.length>0;
- p.bagItems.forEach((m,i)=>{m.visible=i<p.basket.length;if(m.visible)m.material=packMaterial(p.basket[i].category)});
+ p.bagItems.forEach((slot,i)=>{const item=p.basket[i];slot.visible=!!item;if(item&&slot.userData.sku!==item.category){slot.clear();const model=skuModel(item.category,slot);model.scale.setScalar(.55);slot.userData.sku=item.category}});
 }
 function makeBasket(p){
  const bag=new T.Group();p.body.add(bag);bag.position.set(0,.01,.28);p.bag=bag;
  box(.35,.07,.24,0,0,0,green,bag,false);for(const s of [-1,1]){box(.025,.15,.25,s*.17,.08,0,green,bag,false);box(.35,.15,.025,0,.08,s*.115,green,bag,false)}
  box(.025,.17,.025,-.13,.19,0,metal,bag,false);box(.025,.17,.025,.13,.19,0,metal,bag,false);box(.28,.025,.025,0,.275,0,metal,bag,false);
- p.bagItems=Array.from({length:3},(_,i)=>box(.09,.17,.12,-.10+i*.10,.13,0,white,bag,false));updateBasket(p);
+ p.bagItems=Array.from({length:3},(_,i)=>{const slot=new T.Group();slot.position.set(-.10+i*.10,.04,0);bag.add(slot);return slot});updateBasket(p);
  const paper=mat(0xc9a879,.95);p.shoppingBag=new T.Group();p.elbows[1].add(p.shoppingBag);p.shoppingBag.position.set(0,-.40,.035);box(.25,.30,.15,0,0,0,paper,p.shoppingBag,false);for(const x of [-.08,.08])box(.017,.12,.02,x,.19,0,wood,p.shoppingBag,false);box(.18,.016,.02,0,.25,0,wood,p.shoppingBag,false);p.shoppingBag.visible=false;
  p.card=box(.084,.008,.052,0,-.24,.045,mat(0x638d94,.35),p.elbows[1],false);p.card.visible=false
 }
@@ -697,7 +759,7 @@ const cargo=Array.from({length:5},(_,i)=>carton(truck,-.48+(i%3)*.43,.54+Math.fl
 let deliveryPhase='idle',truckX=-23,deliveryClock=0;
 function placeOrder(i,qty){
  qty=Math.floor(qty);const cost=categories[i].cost*qty;
- if(qty<=0||qty>orderRoom(i)||state.money<cost||state.orders.length>=100)return false;
+ if(qty<=0||qty>orderRoom(i)||state.money<cost||state.orders.length>=200)return false;
  state.money-=cost;state.orders.push({category:i,qty});return true
 }
 function refreshSupply(){
@@ -705,7 +767,7 @@ function refreshSupply(){
  $('deliveryStatus').textContent=job?'Разгрузка коробки':deliveryPhase==='arrived'?'Грузовик у магазина':deliveryPhase==='driving'?'Грузовик в пути':deliveryPhase==='leaving'?'Грузовик уезжает':first?'Заказ ожидает отправки':'Нет активных поставок';
  $('deliveryDetail').textContent=(first?categories[first.category].name+' · '+first.qty+' шт. · ': '')+'Заказов в очереди: '+state.orders.length+(supplyJobs[2]?' · Пополнение полки: '+categories[supplyJobs[2].category].name:'');
  $('unloadButton').disabled=deliveryPhase!=='arrived'||!!job||!first;
- let counts=state.warehouse.map(v=>Math.min(3,Math.ceil(v/4)));stockBoxes.forEach((g,i)=>g.visible=(Math.floor(i/7)<counts[i%7]));
+ let counts=departments.map((_,g)=>Math.min(3,Math.ceil(state.warehouse.slice(g*3,g*3+3).reduce((a,b)=>a+b,0)/4)));stockBoxes.forEach((g,i)=>g.visible=(Math.floor(i/7)<counts[i%7]));
  cargo.forEach((g,i)=>g.visible=!!first&&i<Math.min(5,first.qty));
 }
 function workerFor(role,manual){
@@ -738,7 +800,7 @@ function advanceSupply(dt){
   const job=supplyJobs[role];if(!job)continue;const p=job.p;
   if(job.stage==='carry'){if(moveCustomer(p,dt)){job.stage='place';job.time=0}p.arms[0].rotation.x=-.45;p.arms[1].rotation.x=-.45;p.elbows[0].rotation.x=-1.05;p.elbows[1].rotation.x=-1.05}
   else {animatePerson(p,dt,false);p.arms[1].rotation.x=-.8;job.time+=dt;if(job.time<.65)continue;
-   if(role===1){const o=state.orders[0];if(o&&o.category===job.category){const q=Math.min(o.qty,reserveCap-state.warehouse[o.category]);state.warehouse[o.category]+=q;o.qty-=q;if(o.qty<=0)state.orders.shift();deliveryPhase='leaving';toast('Поставка принята: '+q+' шт.')}}
+   if(role===1){const o=state.orders[0];if(o&&o.category===job.category){const q=Math.min(o.qty,groupCap(reserveCap,o.category)-state.warehouse[o.category]);state.warehouse[o.category]+=q;o.qty-=q;if(o.qty<=0)state.orders.shift();deliveryPhase='leaving';toast('Поставка принята: '+q+' шт.')}}
    else {const i=job.category,q=Math.min(job.qty,fillQty(i));state.warehouse[i]-=q;state.inventory[i]+=q;toast('Полка пополнена: '+q+' шт.')}
    p.crate.visible=false;p.g.visible=false;supplyJobs[role]=null;sync()
   }
