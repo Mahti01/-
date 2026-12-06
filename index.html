@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мой магазинчик — 0.10.0</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мой магазинчик — 0.11.0</title><style>
 *{box-sizing:border-box}body{margin:0;background:#c5d1d1;color:#f5f6f7;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}button{font:inherit;border:0;cursor:pointer;color:inherit;touch-action:manipulation}button:active{transform:scale(.97)}#world{position:fixed;inset:0}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.top,.bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.panel{pointer-events:auto;background:#182727ed;border:1px solid #ffffff20;border-radius:14px;padding:12px;box-shadow:0 6px 25px #0002;backdrop-filter:blur(12px)}.brand{font-weight:800;font-size:15px;letter-spacing:.04em}.muted{color:#a7bab8;font-size:11px}.money{font-weight:750;font-size:23px;color:#c5ebac}.stats{display:flex;gap:16px;margin-top:8px}.stats b{font-size:14px;display:block}.controls{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.controls button{width:42px;height:42px;border-radius:10px;background:#233736ef;font-size:21px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions button,#start{background:#d6edb8;color:#233321;padding:11px 15px;border-radius:10px;font-weight:750}.actions button.secondary{background:#3a5250;color:white}.actions button:disabled{opacity:.45;cursor:default}.hint{align-self:center;color:#243b38;background:#f3f5efdd;padding:7px 12px;border-radius:30px;font-size:11px;text-align:center}.toast{position:absolute;left:50%;top:26%;transform:translateX(-50%);background:#19362a;color:#d9ffbd;border-radius:18px;padding:10px 18px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}#menu{position:absolute;inset:0;background:linear-gradient(90deg,#112725ef,#11272560);display:flex;align-items:center;justify-content:flex-start;padding:clamp(20px,7vw,100px)}#menu[hidden]{display:none}.intro{max-width:400px}.intro h1{font-size:clamp(32px,6vw,66px);line-height:1;margin:10px 0 15px}.intro p{color:#c3d3cc;line-height:1.55}.intro small{display:block;margin-top:20px;color:#a6bbb4}#error{position:absolute;inset:0;background:#1a2929;display:grid;place-items:center;text-align:center;padding:30px;z-index:10}#error[hidden]{display:none}@media(max-width:600px){.panel{padding:9px}.stats{gap:10px}.brand{font-size:13px}.money{font-size:19px}.actions button{font-size:12px;padding:10px}.bottom{align-items:flex-end}.hint{font-size:10px}.controls button{width:36px;height:36px}}
 
 #inventory{position:absolute;inset:0;z-index:5;background:#0b1d1cb0;display:grid;place-items:center;padding:12px;pointer-events:auto}
@@ -22,7 +22,7 @@
 .receiptPanel{align-self:flex-end;background:#f3f1e7f2;color:#253934;border:1px solid #fff9;border-radius:12px;padding:10px 13px;width:min(210px,54vw);font-size:12px;box-shadow:0 6px 20px #0002;pointer-events:none}.receiptPanel[hidden]{display:none}.receiptTitle,.receiptTotal,.receiptItem{display:flex;justify-content:space-between;align-items:center;gap:8px}.receiptTitle{font-size:11px;color:#527168;border-bottom:1px solid #c7d2c8;padding-bottom:5px}.receiptItem{padding:5px 0}.receiptItem.done{color:#4b7957}.receiptTotal{border-top:1px dashed #b5c3b6;padding-top:6px;margin-top:3px}.receiptTotal b{font-size:16px}.hud{gap:4px}@media(max-height:500px){.receiptPanel{position:absolute;right:58px;top:56px;padding:7px 10px}.receiptItem{padding:2px 0}.checkoutInfo{font-size:10px}.hint{display:none}}
 
 .supplySummary{background:#263c39;border-radius:10px;padding:10px;margin:9px 0;font-size:12px}.supplySummary b{color:#d0f0b4}.supplySummary button,.categoryRow .fill{background:#45635b;color:#fff;padding:9px;border-radius:8px;font-size:12px;font-weight:700}.supplySummary button:disabled,.categoryRow .fill:disabled{opacity:.4}.categoryRow{grid-template-columns:minmax(116px,1fr) minmax(84px,.65fr) minmax(100px,.8fr) minmax(100px,.8fr)}@media(max-width:600px){.categoryRow{grid-template-columns:1fr 1fr}}
-</style></head><body><div id="world"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">МОЙ МАГАЗИНЧИК <span class="muted">v0.10.0</span></div><div class="money" id="money">0 ₽</div><div class="stats"><div><span class="muted">Товары</span><b id="stock">30/40</b></div><div><span class="muted">Продажи</span><b id="sales">0</b></div><div><span class="muted">Покупатели</span><b id="customers">0</b></div><div><span class="muted">Валовая прибыль</span><b id="profit">0 ₽</b></div></div></div><div class="controls"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="rotate" aria-label="Повернуть">↻</button><button id="resetCam" aria-label="Сброс камеры">⌂</button></div></div><div id="checkoutInfo" class="checkoutInfo" aria-live="polite">Ожидаем покупателей</div><div id="receiptPanel" class="receiptPanel" hidden><div class="receiptTitle"><b>КАССА 01</b><span id="receiptStage"></span></div><div id="receiptItems"></div><div class="receiptTotal"><span>К оплате</span><b id="receiptTotal">0 ₽</b></div></div><div class="hint">Товары на ленте → сканирование → оплата → упаковка</div><div class="bottom"><div class="panel actions"><button id="sell" disabled>Касса: нет покупателя</button><button class="secondary" id="restock">📦 Ассортимент</button><button class="secondary" id="staffButton">👥 Персонал</button><button class="secondary" id="buildButton">🏗 Строительство</button><button class="secondary" id="upgrade">Улучшить кассу · 600 ₽</button></div></div></div><div class="toast" id="toast"></div><div id="inventory" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="invTitle"><div class="invHead"><h2 id="invTitle">Ассортимент магазина</h2><button id="closeInventory" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Выручка</small><b id="invRevenue">0 ₽</b></div><div><small>Себестоимость продаж</small><b id="invCogs">0 ₽</b></div><div><small>Валовая прибыль</small><b id="invProfit">0 ₽</b></div></div><div class="supplySummary"><b id="deliveryStatus">Нет поставок</b><div id="deliveryDetail" class="muted"></div><button id="unloadButton" disabled>Разгрузить грузовик</button></div><div id="categoryRows"></div><p class="muted">Заказ оплачивается сразу. Товар прибывает на грузовике, после разгрузки хранится на складе. Кнопка «На полку» запускает перенос коробки. Грузчик заказывает и разгружает, работник зала пополняет полки. Закройте меню, чтобы запущенная работа продолжалась. Прибыль = выручка минус себестоимость продаж.</p></section></div><div id="staffModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="staffTitle"><div class="invHead"><h2 id="staffTitle">Персонал магазина</h2><button id="closeStaff" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Расходы на персонал</small><b id="staffExpense">0 ₽</b></div><div><small>Зарплата / мин.</small><b id="staffPayroll">0 ₽</b></div><div><small>Результат после персонала</small><b id="staffResult">0 ₽</b></div></div><div id="staffRows"></div><div class="warehouseLine" id="warehouseLine"></div><p class="muted">Без наёмного кассира игрок сам сканирует товары ожидающего покупателя и принимает оплату. Наём включает первую минуту работы. Зарплата списывается каждые 60 секунд активной игры. При нехватке денег сотрудник приостанавливает работу. Грузчик закупает запас, работник зала переносит его на полки. Закупки оплачиваются из кассы. В открытом меню время игры остановлено.</p></section></div><div id="buildModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="buildTitle"><div class="invHead"><h2 id="buildTitle">Развитие магазина</h2><button id="closeBuild" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Площадь</small><b id="buildArea">165 м²</b></div><div><small>Торговый запас</small><b id="buildCap">70 шт.</b></div><div><small>Кассы</small><b id="buildRegisters">1</b></div></div><div id="buildRows"></div><p class="muted">Оборудование устанавливается в заранее отведённых местах. Новая площадь не включает товар: наполните полки через ассортимент или персонал. Вторая касса — самообслуживание, не требует отдельного сотрудника.</p></section></div><div id="menu"><div class="intro"><div class="muted">NOVIX · ЭКОНОМИЧЕСКИЙ СИМУЛЯТОР</div><h1>Мой<br>магазинчик</h1><p>Открой свой продуктовый магазин. Обслуживай покупателей, пополняй полки и развивай бизнес.</p><button id="start">Открыть магазин</button><small>Версия 0.10.0 · сохранение на устройстве</small></div></div><div id="error" hidden>Не удалось загрузить 3D-движок. Проверьте интернет и обновите страницу.</div><script type="module">
+</style></head><body><div id="world"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">МОЙ МАГАЗИНЧИК <span class="muted">v0.11.0</span></div><div class="money" id="money">0 ₽</div><div class="stats"><div><span class="muted">Товары</span><b id="stock">30/40</b></div><div><span class="muted">Продажи</span><b id="sales">0</b></div><div><span class="muted">Покупатели</span><b id="customers">0</b></div><div><span class="muted">Валовая прибыль</span><b id="profit">0 ₽</b></div></div></div><div class="controls"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="rotate" aria-label="Повернуть">↻</button><button id="resetCam" aria-label="Сброс камеры">⌂</button></div></div><div id="checkoutInfo" class="checkoutInfo" aria-live="polite">Ожидаем покупателей</div><div id="receiptPanel" class="receiptPanel" hidden><div class="receiptTitle"><b>КАССА 01</b><span id="receiptStage"></span></div><div id="receiptItems"></div><div class="receiptTotal"><span>К оплате</span><b id="receiptTotal">0 ₽</b></div></div><div class="hint">Товары на ленте → сканирование → оплата → упаковка</div><div class="bottom"><div class="panel actions"><button id="sell" disabled>Касса: нет покупателя</button><button class="secondary" id="restock">📦 Ассортимент</button><button class="secondary" id="staffButton">👥 Персонал</button><button class="secondary" id="buildButton">🏗 Строительство</button><button class="secondary" id="upgrade">Улучшить кассу · 600 ₽</button></div></div></div><div class="toast" id="toast"></div><div id="inventory" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="invTitle"><div class="invHead"><h2 id="invTitle">Ассортимент магазина</h2><button id="closeInventory" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Выручка</small><b id="invRevenue">0 ₽</b></div><div><small>Себестоимость продаж</small><b id="invCogs">0 ₽</b></div><div><small>Валовая прибыль</small><b id="invProfit">0 ₽</b></div></div><div class="supplySummary"><b id="deliveryStatus">Нет поставок</b><div id="deliveryDetail" class="muted"></div><button id="unloadButton" disabled>Разгрузить грузовик</button></div><div id="categoryRows"></div><p class="muted">Заказ оплачивается сразу. Товар прибывает на грузовике, после разгрузки хранится на складе. Кнопка «На полку» запускает перенос коробки. Грузчик заказывает и разгружает, работник зала пополняет полки. Закройте меню, чтобы запущенная работа продолжалась. Прибыль = выручка минус себестоимость продаж.</p></section></div><div id="staffModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="staffTitle"><div class="invHead"><h2 id="staffTitle">Персонал магазина</h2><button id="closeStaff" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Расходы на персонал</small><b id="staffExpense">0 ₽</b></div><div><small>Зарплата / мин.</small><b id="staffPayroll">0 ₽</b></div><div><small>Результат после персонала</small><b id="staffResult">0 ₽</b></div></div><div id="staffRows"></div><div class="warehouseLine" id="warehouseLine"></div><p class="muted">Без наёмного кассира игрок сам сканирует товары ожидающего покупателя и принимает оплату. Наём включает первую минуту работы. Зарплата списывается каждые 60 секунд активной игры. При нехватке денег сотрудник приостанавливает работу. Грузчик закупает запас, работник зала переносит его на полки. Закупки оплачиваются из кассы. В открытом меню время игры остановлено.</p></section></div><div id="buildModal" hidden><section class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="buildTitle"><div class="invHead"><h2 id="buildTitle">Развитие магазина</h2><button id="closeBuild" aria-label="Закрыть">✕</button></div><div class="invSummary"><div><small>Площадь</small><b id="buildArea">165 м²</b></div><div><small>Торговый запас</small><b id="buildCap">70 шт.</b></div><div><small>Кассы</small><b id="buildRegisters">1</b></div></div><div id="buildRows"></div><p class="muted">Оборудование устанавливается в заранее отведённых местах. Новая площадь не включает товар: наполните полки через ассортимент или персонал. Вторая касса — самообслуживание, не требует отдельного сотрудника.</p></section></div><div id="menu"><div class="intro"><div class="muted">NOVIX · ЭКОНОМИЧЕСКИЙ СИМУЛЯТОР</div><h1>Мой<br>магазинчик</h1><p>Открой свой продуктовый магазин. Обслуживай покупателей, пополняй полки и развивай бизнес.</p><button id="start">Открыть магазин</button><small>Версия 0.11.0 · сохранение на устройстве</small></div></div><div id="error" hidden>Не удалось загрузить 3D-движок. Проверьте интернет и обновите страницу.</div><script type="module">
 const $=id=>document.getElementById(id);
 let T;
 try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){$('error').hidden=false;throw e}
@@ -167,10 +167,67 @@ for(const x of [-4.6,.1,4.5]){box(2.7,.05,.13,x,3.55,-5.22,white,scene,false);bo
 // Small service counter against back wall.
 box(2.6,.88,.65,4.9,.67,-4.75,green);box(2.72,.08,.76,4.9,1.15,-4.75,wood);label('ИНФОРМАЦИЯ',2.2,.23,4.9,.72,-4.41);box(.46,.28,.13,4.4,1.34,-4.70,dark);
 // Exterior sidewalk, trees and parking.
-box(22,.08,4.5,0,.05,9.3,mat(0x4b5155));for(let i=-9;i<10;i+=3)box(1.1,.012,.08,i,.1,9.5,white,scene,false);
-for(let i=0;i<5;i++){box(.055,.012,3.5,-8+i*2.7,.11,7.0,white,scene,false)}
+// Continuous city road and a dedicated delivery pull-off.
+const asphalt=mat(0x4b5155,.94),pavement=mat(0xb9b8af,.90),grass=mat(0x667e53,.94);
+box(80,.08,5.4,0,.05,10.4,asphalt,scene,false);
+for(let i=-39;i<40;i+=3)box(1.2,.012,.07,i,.098,10.4,white,scene,false);
+box(80,.16,1.35,0,.08,13.85,pavement,scene,false);
+box(80,.16,1.05,0,.08,7.1,pavement,scene,false);
+box(10,.08,1.7,0,.045,8.05,asphalt,scene,false);
+for(let j=0;j<7;j++)box(.26,.013,4.9,18.1+j*.42,.10,10.4,white,scene,false);
+for(let i=-37;i<40;i+=4){box(.7,.12,.19,i,.13,13.18,white,scene,false)}
+// West-side customer parking, clear of the main pedestrian entrance.
+box(12,.12,12,-16,.01,.5,asphalt,scene,false);
+box(12,.12,2,-16,.01,6.6,asphalt,scene,false);
+for(let i=0;i<6;i++)for(const z of [-3.6,3.6])box(.065,.012,3.6,-21.7+i*2.25,.085,z,white,scene,false);
+for(const z of [-5.45,5.45])box(11.4,.012,.065,-16,.085,z,white,scene,false);
+box(11.7,.12,.32,-16,.10,-5.7,pavement);
+box(11.7,.12,.32,-16,.10,5.7,pavement);
+box(2.4,.13,12,-9.6,.02,.4,pavement,scene,false);
+label('P',.55,.65,-10.65,1.45,6.0,scene,'#376388','#ffffff');cyl(.055,.055,1.6,-10.65,.85,5.96,metal);
+
 function tree(x,z){cyl(.14,.20,1.7,x,.9,z,mat(0x6f5845));for(let i=0;i<5;i++){const o=new T.Mesh(new T.SphereGeometry(.73,12,10),mat([0x557252,0x617f55,0x46654b][i%3]));o.position.set(x+Math.cos(i*2.4)*.43,2.0+(i%2)*.55,z+Math.sin(i*2.4)*.43);o.castShadow=true;scene.add(o)}}
 tree(-9,-3);tree(-9,5);const eastDecorStart=scene.children.length;tree(9,-3);tree(9,5);for(let z of [-3,1,5]){box(1.4,.25,.8,9,.14,z,brick);box(1.25,.12,.65,9,.32,z,mat(0x536e45))}const eastDecor=scene.children.slice(eastDecorStart);
+// Distinct low-rise buildings, with recessed entrances, glazing and roof details.
+const townColors=[0xc0ad98,0xb6b8b1,0x9b8270,0xcac0ad,0xa1b0ae];
+function building(x,z,w,d,floors,style){
+ const g=new T.Group();g.position.set(x,0,z);scene.add(g);const ht=floors*1.14+.35;
+ const facade=mat(townColors[style%townColors.length],.91),trim=mat(style%2?0x867b70:0xd9d3c7,.8);
+ box(w,ht,d,0,ht/2,0,facade,g);box(w+.16,.17,d+.16,0,ht+.06,0,trim,g);
+ box(w-.24,.10,d-.24,0,ht+.17,0,mat(0x565e5c),g);
+ const glazing=mat(0x536e7c,.28,.14);
+ const columns=Math.max(2,Math.floor(w/.92));
+ for(let k=0;k<floors;k++){
+  const y=.78+k*1.14;
+  for(let i=0;i<columns;i++){
+   const xx=-w/2+(i+.5)*w/columns;if(k===0&&i===Math.floor(columns/2))continue;
+   box(.66,.77,.055,xx,y,d/2+.03,trim,g,false);box(.53,.64,.06,xx,y,d/2+.065,glazing,g,false);
+   box(.024,.64,.018,xx,y,d/2+.102,trim,g,false);box(.53,.027,.02,xx,y+.02,d/2+.104,trim,g,false);
+  }
+  for(const s of [-1,1])for(let i=0;i<Math.max(1,Math.floor(d/1.3));i++){
+   const zz=-d/2+(i+.5)*d/Math.max(1,Math.floor(d/1.3));
+   box(.04,.67,.67,s*(w/2+.025),y,zz,trim,g,false);box(.045,.55,.55,s*(w/2+.052),y,zz,glazing,g,false);
+  }
+ }
+ box(.92,1.13,.09,0,.61,d/2+.055,mat(0x394746),g,false);box(1.45,.12,.60,0,1.27,d/2+.28,trim,g,false);
+ if(style%2===0){box(.95,.50,.75,w*.23,ht+.40,-d*.20,mat(0x787c77),g);for(let i=0;i<3;i++)box(.74,.035,.01,w*.23,ht+.28+i*.1,-d*.20+.38,dark,g,false)}
+}
+building(-16,-11,7,5.5,4,0);building(-7,-12,6,6,3,2);building(1,-12,7,5,4,1);building(10,-12,7,6,3,3);building(19,-10.5,6,5.5,4,4);
+building(-18,20,7,5,3,4);building(-9,20.5,6,6,4,1);building(11,20.5,7,6,3,0);building(21,19,6,5,4,2);
+function bench(x,z,rot=0){const g=new T.Group();g.position.set(x,.12,z);g.rotation.y=rot;scene.add(g);for(let i=0;i<4;i++){box(1.25,.055,.095,0,.43,-.15+i*.10,wood,g,false);box(1.25,.09,.045,0,.67+i*.085,-.20,wood,g,false)}for(const s of [-1,1]){box(.065,.43,.33,s*.48,.22,0,metal,g);box(.055,.59,.055,s*.48,.65,-.20,metal,g)}}
+box(9,.12,10,20,.02,-.1,grass,scene,false);box(1.05,.13,9.6,20,.04,-.1,pavement,scene,false);box(8.7,.13,1.05,20,.04,0,pavement,scene,false);
+for(const [x,z] of [[16.4,-3.6],[23.4,-3.5],[16.4,3.5],[23.4,3.5]])tree(x,z);
+bench(18.5,-1.7);bench(21.4,1.7,Math.PI);
+const basin=mat(0x8c938f,.72),water=mat(0x5298ad,.24,.08);
+cyl(1.25,1.32,.23,22,.20,-2.3,basin);cyl(1.10,1.1,.035,22,.335,-2.3,water);cyl(.13,.21,.6,22,.58,-2.3,basin);
+function flowerbed(x,z){box(1.55,.16,.68,x,.10,z,brick);box(1.45,.045,.58,x,.19,z,grass);for(let i=0;i<10;i++){const xx=x-.62+(i%5)*.30,zz=z-.15+Math.floor(i/5)*.30;cyl(.025,.025,.17,xx,.29,zz,grass,scene,6);const o=new T.Mesh(new T.SphereGeometry(.067,7,5),mat([0xd9af58,0xb9677b,0xe5ddd0][i%3]));o.position.set(xx,.39,zz);scene.add(o)}}
+flowerbed(17.4,1.8);flowerbed(22.7,1.8);
+for(const x of [-24,-12,5,16,27]){
+ cyl(.055,.075,2.7,x,1.43,13.8,metal);box(.45,.12,.22,x,2.80,13.8,metal);box(.37,.035,.16,x,2.72,13.8,entryLight,scene,false)
+}
+const signalHeads=[];
+for(const [x,z] of [[17.6,7.0],[21.0,13.9]]){cyl(.055,.075,2.15,x,1.16,z,metal);box(.31,.70,.25,x,2.02,z,dark);const lamps=[];for(let i=0;i<3;i++){const m=new T.MeshStandardMaterial({color:[0xb93b35,0xd4ac46,0x4d9d64][i],emissive:[0xb93b35,0xd4ac46,0x4d9d64][i],emissiveIntensity:0});const o=new T.Mesh(new T.SphereGeometry(.092,10,8),m);o.position.set(x,2.24-i*.22,z+.14);scene.add(o);lamps.push(m)}signalHeads.push(lamps)}
+
 // Jointed, rounded characters share geometry and materials to keep mobile rendering light.
 const humanGeo={
  sphere:new T.SphereGeometry(1,12,10),
@@ -554,14 +611,14 @@ function joinQueue(p){
 }
 function beginExit(p){p.phaseName='exit';if(!routeTo(p,3.75,6.5)){p.route=[];p.i=0}}
 function spawn(){
- let p=person(3.75,6.3,[0x536c8b,0xa96a55,0x8e8952,0x79688d,0xc0ad95,0x445652][Math.floor(rand()*6)]);
+ const side=rand()<.5?-1:1;let p=person(side<0?-9:16,6.75,[0x536c8b,0xa96a55,0x8e8952,0x79688d,0xc0ad95,0x445652][Math.floor(rand()*6)]);
  p.basket=[];p.scanned=0;p.scanClock=0;p.wait=0;p.plan=[];p.paid=false;p.action=null;
  const count=1+Math.floor(rand()*3),options=categories.map((_,i)=>i);
  for(let i=0;i<count;i++){const n=Math.floor(rand()*options.length);p.plan.push(options.splice(n,1)[0])}
- p.g.rotation.y=Math.PI;makeBasket(p);shoppers.push(p);chooseShelf(p);sync()
+ p.g.rotation.y=side<0?Math.PI/2:-Math.PI/2;makeBasket(p);shoppers.push(p);p.phaseName='arriving';p.route=[[3.75,6.75],[3.75,6.5]];p.i=0;p.citySide=side;sync()
 }
 function updateCustomer(p,dt){
- if(p.phaseName==='shopping'){
+ if(p.phaseName==='arriving'){if(moveCustomer(p,dt))chooseShelf(p)}else if(p.phaseName==='shopping'){
   if(moveCustomer(p,dt)){p.phaseName='choosing';p.wait=1.1+rand()*.7}
  }else if(p.phaseName==='choosing'){
   turnPerson(p,p.face,dt);animatePerson(p,dt,false);p.arms[1].rotation.x=-.8; p.elbows[1].rotation.x=-.5;
@@ -576,11 +633,11 @@ function updateCustomer(p,dt){
  }else if(p.phaseName==='checkout'){
   animatePerson(p,dt,false);turnPerson(p,Math.PI/2,dt);
   if(p.action){updateCheckoutAction(p,dt)}else if(p.lane===1||active(0)){p.scanClock+=dt;const delay=p.lane===1?.55:Math.max(.22,.7-state.staff[0].level*.08);if(p.scanClock>=delay){p.scanClock=0;scanCheckout(p.lane,false)}}
- }else if(p.phaseName==='exit'&&moveCustomer(p,dt))return true;
+ }else if(p.phaseName==='exit'&&moveCustomer(p,dt)){p.phaseName='departing';p.route=[[3.75,6.75],[p.citySide<0?-9:16,6.75]];p.i=0}else if(p.phaseName==='departing'&&moveCustomer(p,dt))return true;
  if(p.basket.length&&p.phaseName!=='checkout'&&p.phaseName!=='choosing'){p.arms[0].rotation.x=-.35;p.arms[1].rotation.x=-.35;p.elbows[0].rotation.x=-.95;p.elbows[1].rotation.x=-.95}
  return false
 }
-let az=.72,dist=state.buildings.annex?28:23,target=new T.Vector3(state.buildings.annex?2.5:0,.35,0);function cam(){camera.position.set(target.x+Math.sin(az)*dist*.77,target.y+dist*.64,target.z+Math.cos(az)*dist*.77);camera.lookAt(target)}cam();function zoom(f){dist=T.MathUtils.clamp(dist*f,12,38);cam()}$('plus').onclick=()=>zoom(.87);$('minus').onclick=()=>zoom(1.15);$('rotate').onclick=()=>{az+=Math.PI/4;cam()};$('resetCam').onclick=()=>{az=.72;dist=state.buildings.annex?28:23;target.x=state.buildings.annex?2.5:0;cam()};const cv=renderer.domElement,ray=new T.Raycaster();let drag=null,moved=false;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:e.clientX};moved=false;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.ox)>5)moved=true;if(moved){az-=(e.clientX-drag.x)*.006;cam()}drag.x=e.clientX;drag.y=e.clientY});cv.addEventListener('pointerup',e=>{if(drag&&!moved){const rect=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);if(ray.intersectObject(register,true).length)scanCheckout(0,true)}drag=null});cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.08:.92)},{passive:false});
+let az=.72,dist=state.buildings.annex?28:23,target=new T.Vector3(state.buildings.annex?2.5:0,.35,0);function cam(){camera.position.set(target.x+Math.sin(az)*dist*.77,target.y+dist*.64,target.z+Math.cos(az)*dist*.77);camera.lookAt(target)}cam();function zoom(f){dist=T.MathUtils.clamp(dist*f,12,65);cam()}$('plus').onclick=()=>zoom(.87);$('minus').onclick=()=>zoom(1.15);$('rotate').onclick=()=>{az+=Math.PI/4;cam()};$('resetCam').onclick=()=>{az=.72;dist=state.buildings.annex?28:23;target.x=state.buildings.annex?2.5:0;cam()};const cv=renderer.domElement,ray=new T.Raycaster();let drag=null,moved=false;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:e.clientX};moved=false;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.ox)>5)moved=true;if(moved){az-=(e.clientX-drag.x)*.006;cam()}drag.x=e.clientX;drag.y=e.clientY});cv.addEventListener('pointerup',e=>{if(drag&&!moved){const rect=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);if(ray.intersectObject(register,true).length)scanCheckout(0,true)}drag=null});cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.08:.92)},{passive:false});
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);resize();let prev=performance.now();
 // Paid orders, truck and physical supply jobs. Inventory changes only at the destination.
 const supplyJobs=[null,null,null],supplyWorkers=[null,null,null],dock=[3.75,6.5],stockStop=[5.9,-2.75];
@@ -647,10 +704,41 @@ function advanceSupply(dt){
   }
  }
 }
+// Low-poly vehicles with separate wheels, glass, lamps and body panels.
+const carColors=[0x476879,0x9c4844,0xc6c4b8,0x46534a,0x38414e,0xb49965];
+function cityCar(color){
+ const g=new T.Group();scene.add(g);const paint=mat(color,.31,.16),glazing=mat(0x536978,.28,.16);
+ box(1.35,.32,2.75,0,.47,0,paint,g);box(1.18,.34,1.47,0,.79,-.08,paint,g);
+ box(1.07,.27,.055,0,.78,.68,glazing,g,false);box(1.07,.25,.055,0,.77,-.84,glazing,g,false);
+ for(const s of [-1,1]){
+  box(.035,.23,1.32,s*.60,.78,-.08,glazing,g,false);box(.047,.28,.075,s*.62,.78,-.08,paint,g,false);
+  box(.16,.095,.025,s*.47,.55,1.38,white,g,false);box(.17,.10,.025,s*.47,.55,-1.38,mat(0xb63b39),g,false);
+  for(const z of [-.86,.87]){const wheel=cyl(.27,.27,.18,s*.67,.29,z,rubber,g,12);wheel.rotation.z=Math.PI/2;const hub=cyl(.13,.13,.19,s*.67,.29,z,metal,g,10);hub.rotation.z=Math.PI/2}
+ }
+ box(.48,.06,.025,0,.39,1.4,white,g,false);return g
+}
+const roadCars=[];
+for(let i=0;i<6;i++){const g=cityCar(carColors[i]),dir=i%2===0?1:-1;g.position.set(-34+i*12,.10,dir>0?9.05:11.75);g.rotation.y=dir*Math.PI/2;roadCars.push({g,dir,speed:3.0+(i%3)*.65})}
+for(const [i,x,z] of [[0,-20.4,-3.6],[1,-15.9,-3.6],[2,-13.7,3.6],[3,-18.2,3.6]]){const g=cityCar(carColors[(i+2)%6]);g.position.set(x,.10,z);g.rotation.y=z>0?Math.PI:0}
+const cityWalkers=[];
+for(let i=0;i<6;i++){const dir=i%2?1:-1,p=person(-27+i*10,i<4?13.85:6.75,carColors[i]);p.cityDir=dir;p.speed=.85+(i%3)*.14;p.g.rotation.y=dir*Math.PI/2;cityWalkers.push(p)}
+let trafficClock=0;
+function updateCity(dt){
+ trafficClock=(trafficClock+dt)%20;
+ const red=trafficClock>=12,amber=trafficClock>=10&&trafficClock<12;
+ signalHeads.forEach(l=>{l[0].emissiveIntensity=red?1.4:0;l[1].emissiveIntensity=amber?1.4:0;l[2].emissiveIntensity=!red&&!amber?1.4:0});
+ for(const c of roadCars){
+  const x=c.g.position.x,stop=c.dir>0?16.1:22.0;
+  let speed=c.speed;if((red||amber)&&((c.dir>0&&x<stop&&x>stop-5)||(c.dir<0&&x>stop&&x<stop+5)))speed*=Math.min(1,Math.abs(stop-x)*.8);
+  for(const other of roadCars){if(c===other||other.dir!==c.dir)continue;const gap=(other.g.position.x-x)*c.dir;if(gap>0&&gap<3.6)speed=Math.min(speed,Math.max(0,(gap-2.85)*2))}
+  c.g.position.x+=c.dir*speed*dt;if(c.g.position.x>40)c.g.position.x=-40;if(c.g.position.x< -40)c.g.position.x=40;
+ }
+ for(const p of cityWalkers){p.g.position.x+=p.cityDir*p.speed*dt;if(p.g.position.x>30||p.g.position.x< -30){p.cityDir*=-1;turnPerson(p,p.cityDir*Math.PI/2,dt)}else turnPerson(p,p.cityDir*Math.PI/2,dt);animatePerson(p,dt,true)}
+}
 function frame(now){
  requestAnimationFrame(frame);let dt=Math.min(.05,(now-prev)/1000);prev=now;
  if(running&&!inventoryOpen&&!staffOpen&&!buildOpen){
-  staffTick(dt);moveStaff(dt);advanceSupply(dt);updateDoors(dt);staffSaveTimer+=dt;if(staffSaveTimer>=2){staffSaveTimer=0;refreshCheckout();try{localStorage.setItem(saveKey,JSON.stringify(state))}catch(e){}}
+  staffTick(dt);moveStaff(dt);advanceSupply(dt);updateDoors(dt);updateCity(dt);staffSaveTimer+=dt;if(staffSaveTimer>=2){staffSaveTimer=0;refreshCheckout();try{localStorage.setItem(saveKey,JSON.stringify(state))}catch(e){}}
   animatePerson(cashier,dt,false);cashier.elbows[0].rotation.x=-.58;cashier.elbows[1].rotation.x=-.45;const current=checkoutReady(0);if(current&&current.action==='scan'){cashier.arms[0].rotation.x=-.7;cashier.elbows[0].rotation.x=-.65+Math.sin(current.actionTime/current.actionDuration*Math.PI)*.25}else if(current&&current.action==='pack'){cashier.arms[1].rotation.x=-.6;cashier.elbows[1].rotation.x=-.8}
   if(now-lastSpawn>(state.buildings.register?5200:6500)&&shoppers.length<(state.buildings.register?7:5)){spawn();lastSpawn=now}
   for(let j=shoppers.length-1;j>=0;j--){const p=shoppers[j];if(updateCustomer(p,dt)){scene.remove(p.g);shoppers.splice(j,1);sync()}}
