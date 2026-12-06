@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мой магазинчик — 0.2.0</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Мой магазинчик — 0.3.0</title><style>
 *{box-sizing:border-box}body{margin:0;background:#c5d1d1;color:#f5f6f7;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}button{font:inherit;border:0;cursor:pointer;color:inherit;touch-action:manipulation}button:active{transform:scale(.97)}#world{position:fixed;inset:0}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.top,.bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.panel{pointer-events:auto;background:#182727ed;border:1px solid #ffffff20;border-radius:14px;padding:12px;box-shadow:0 6px 25px #0002;backdrop-filter:blur(12px)}.brand{font-weight:800;font-size:15px;letter-spacing:.04em}.muted{color:#a7bab8;font-size:11px}.money{font-weight:750;font-size:23px;color:#c5ebac}.stats{display:flex;gap:16px;margin-top:8px}.stats b{font-size:14px;display:block}.controls{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.controls button{width:42px;height:42px;border-radius:10px;background:#233736ef;font-size:21px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions button,#start{background:#d6edb8;color:#233321;padding:11px 15px;border-radius:10px;font-weight:750}.actions button.secondary{background:#3a5250;color:white}.actions button:disabled{opacity:.45;cursor:default}.hint{align-self:center;color:#243b38;background:#f3f5efdd;padding:7px 12px;border-radius:30px;font-size:11px;text-align:center}.toast{position:absolute;left:50%;top:26%;transform:translateX(-50%);background:#19362a;color:#d9ffbd;border-radius:18px;padding:10px 18px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}#menu{position:absolute;inset:0;background:linear-gradient(90deg,#112725ef,#11272560);display:flex;align-items:center;justify-content:flex-start;padding:clamp(20px,7vw,100px)}#menu[hidden]{display:none}.intro{max-width:400px}.intro h1{font-size:clamp(32px,6vw,66px);line-height:1;margin:10px 0 15px}.intro p{color:#c3d3cc;line-height:1.55}.intro small{display:block;margin-top:20px;color:#a6bbb4}#error{position:absolute;inset:0;background:#1a2929;display:grid;place-items:center;text-align:center;padding:30px;z-index:10}#error[hidden]{display:none}@media(max-width:600px){.panel{padding:9px}.stats{gap:10px}.brand{font-size:13px}.money{font-size:19px}.actions button{font-size:12px;padding:10px}.bottom{align-items:flex-end}.hint{font-size:10px}.controls button{width:36px;height:36px}}
-</style></head><body><div id="world"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">МОЙ МАГАЗИНЧИК <span class="muted">v0.2.0</span></div><div class="money" id="money">0 ₽</div><div class="stats"><div><span class="muted">Товары</span><b id="stock">30/40</b></div><div><span class="muted">Продажи</span><b id="sales">0</b></div><div><span class="muted">Покупатели</span><b id="customers">0</b></div></div></div><div class="controls"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="rotate" aria-label="Повернуть">↻</button><button id="resetCam" aria-label="Сброс камеры">⌂</button></div></div><div class="hint">Поворачивайте сцену пальцем · нажмите на кассу для продажи</div><div class="bottom"><div class="panel actions"><button id="sell">Пробить товар +60 ₽</button><button class="secondary" id="restock">Закупить 10 шт. · 250 ₽</button><button class="secondary" id="upgrade">Улучшить кассу · 600 ₽</button></div></div></div><div class="toast" id="toast"></div><div id="menu"><div class="intro"><div class="muted">NOVIX · ЭКОНОМИЧЕСКИЙ СИМУЛЯТОР</div><h1>Мой<br>магазинчик</h1><p>Открой свой продуктовый магазин. Обслуживай покупателей, пополняй полки и развивай бизнес.</p><button id="start">Открыть магазин</button><small>Версия 0.2.0 · сохранение на устройстве</small></div></div><div id="error" hidden>Не удалось загрузить 3D-движок. Проверьте интернет и обновите страницу.</div><script type="module">
+</style></head><body><div id="world"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">МОЙ МАГАЗИНЧИК <span class="muted">v0.3.0</span></div><div class="money" id="money">0 ₽</div><div class="stats"><div><span class="muted">Товары</span><b id="stock">30/40</b></div><div><span class="muted">Продажи</span><b id="sales">0</b></div><div><span class="muted">Покупатели</span><b id="customers">0</b></div></div></div><div class="controls"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="rotate" aria-label="Повернуть">↻</button><button id="resetCam" aria-label="Сброс камеры">⌂</button></div></div><div class="hint">Поворачивайте сцену пальцем · нажмите на кассу для продажи</div><div class="bottom"><div class="panel actions"><button id="sell">Пробить товар +60 ₽</button><button class="secondary" id="restock">Закупить 10 шт. · 250 ₽</button><button class="secondary" id="upgrade">Улучшить кассу · 600 ₽</button></div></div></div><div class="toast" id="toast"></div><div id="menu"><div class="intro"><div class="muted">NOVIX · ЭКОНОМИЧЕСКИЙ СИМУЛЯТОР</div><h1>Мой<br>магазинчик</h1><p>Открой свой продуктовый магазин. Обслуживай покупателей, пополняй полки и развивай бизнес.</p><button id="start">Открыть магазин</button><small>Версия 0.3.0 · сохранение на устройстве</small></div></div><div id="error" hidden>Не удалось загрузить 3D-движок. Проверьте интернет и обновите страницу.</div><script type="module">
 const $=id=>document.getElementById(id);
 let T;
 try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){$('error').hidden=false;throw e}
@@ -73,16 +73,123 @@ box(22,.08,4.5,0,.05,9.3,mat(0x4b5155));for(let i=-9;i<10;i+=3)box(1.1,.012,.08,
 for(let i=0;i<5;i++){box(.055,.012,3.5,-8+i*2.7,.11,7.0,white,scene,false)}
 function tree(x,z){cyl(.14,.20,1.7,x,.9,z,mat(0x6f5845));for(let i=0;i<5;i++){const o=new T.Mesh(new T.SphereGeometry(.73,12,10),mat([0x557252,0x617f55,0x46654b][i%3]));o.position.set(x+Math.cos(i*2.4)*.43,2.0+(i%2)*.55,z+Math.sin(i*2.4)*.43);o.castShadow=true;scene.add(o)}}
 tree(-9,-3);tree(9,-3);tree(-9,5);tree(9,5);for(let z of [-3,1,5]){box(1.4,.25,.8,9,.14,z,brick);box(1.25,.12,.65,9,.32,z,mat(0x536e45))}
-function person(x,z,shirt){const g=new T.Group();g.position.set(x,.23,z);scene.add(g);const skin=mat(0xd0a17e),pants=mat(0x39464d),hair=mat(0x48392f);box(.34,.48,.22,0,1.12,0,mat(shirt),g);cyl(.105,.11,.21,0,1.47,0,skin,g);cyl(.112,.112,.075,0,1.58,0,hair,g);const legs=[],arms=[];for(let s of [-1,1]){let l=new T.Group();l.position.set(s*.10,.87,0);g.add(l);box(.145,.48,.145,0,-.24,0,pants,l);box(.16,.11,.26,0,-.49,.045,rubber,l);legs.push(l);let a=new T.Group();a.position.set(s*.23,1.29,0);g.add(a);box(.12,.26,.13,0,-.12,0,mat(shirt),a);box(.10,.24,.11,0,-.36,0,skin,a);arms.push(a)}return {g,legs,arms}}
-const cashier=person(4.05,1.75,0x345d50);cashier.g.rotation.y=-Math.PI/2;
+// Jointed, rounded characters share geometry and materials to keep mobile rendering light.
+const humanGeo={
+ sphere:new T.SphereGeometry(1,12,10),
+ capsule:new T.CapsuleGeometry(1,1,3,8),
+ taper:new T.CylinderGeometry(.83,1,1,10),
+ box:new T.BoxGeometry(1,1,1)
+};
+function part(type,parent,m,x,y,z,sx,sy,sz){const o=new T.Mesh(humanGeo[type],m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function joint(p,x,y,z){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g}
+function person(x,z,shirt,staff=false){
+ const g=new T.Group();g.position.set(x,.23,z);scene.add(g);
+ const rig=joint(g,0,0,0),body=joint(rig,0,.85,0);
+ const variety=staff?0:Math.floor(rand()*5),height=staff?1:.93+rand()*.14,width=staff?1:.91+rand()*.14;g.scale.set(width,height,width);
+ const skin=mat([0xc89370,0xe0b597,0x966747,0xe1bfa7,0xb67e58][variety],.86);
+ const hair=mat([0x332923,0x614332,0x2a2523,0x9b7853,0x302a26][variety],.9);
+ const fabric=mat(shirt,.94),pants=mat([0x34434f,0x454c50,0x353c3a,0x6a6259,0x263542][variety],.93);
+ const shoes=mat(variety%2?0x42413d:0x252b30,.7);
+ const trim=mat(0xc8c9c4,.85);
+ // Torso, pelvis, shoulders and neck.
+ part('sphere',body,pants,0,.025,0,.159,.119,.108);
+ part('taper',body,fabric,0,.26,0,.17,.42,.113);
+ part('sphere',body,fabric,0,.405,0,.202,.117,.123);
+ part('sphere',body,fabric,0,.15,0,.163,.16,.113);
+ part('sphere',body,skin,0,.485,0,.056,.084,.055);
+ part('sphere',body,staff?trim:fabric,0,.468,.033,.081,.035,.071);
+ const head=joint(body,0,.60,0);
+ part('sphere',head,skin,0,.055,0,.103,.137,.096);
+ part('sphere',head,skin,0,.013,.012,.084,.079,.086);
+ part('sphere',head,hair,0,.126,-.021,.106,.078,.099);
+ part('sphere',head,hair,0,.065,-.061,.101,.098,.050);
+ for(const s of [-1,1]){
+  part('sphere',head,skin,s*.098,.055,-.002,.021,.039,.022);
+  part('sphere',head,mat(0x46362d),s*.039,.071,.089,.009,.006,.003);
+  if(variety===1||variety===3)part('sphere',head,hair,s*.085,.011,-.027,.025,.11,.053);
+ }
+ part('sphere',head,skin,0,.043,.095,.017,.024,.016);
+ if(staff){part('box',body,mat(0x234d41),0,.22,.115,.245,.35,.018);part('box',body,trim,.08,.36,.13,.067,.036,.009)}
+ else if(variety%2===0){part('box',body,trim,0,.25,.115,.009,.31,.009)}
+ const legs=[],knees=[],feet=[],arms=[],elbows=[];
+ for(const s of [-1,1]){
+  const hip=joint(rig,s*.092,.85,0),knee=joint(hip,0,-.373,0),ankle=joint(knee,0,-.365,0);
+  part('capsule',hip,pants,0,-.18,0,.079,.125,.075);
+  part('sphere',knee,pants,0,0,0,.069,.073,.069);
+  part('capsule',knee,pants,0,-.175,0,.062,.123,.064);
+  part('sphere',ankle,shoes,0,-.047,.048,.077,.062,.133);
+  part('sphere',ankle,trim,0,-.087,.047,.079,.021,.135);
+  legs.push(hip);knees.push(knee);feet.push(ankle);
+  const a=joint(body,s*.185,.395,0),e=joint(a,0,-.263,0);a.rotation.z=s*.09;
+  part('sphere',a,fabric,0,-.032,0,.072,.077,.073);
+  part('capsule',a,fabric,0,-.133,0,.059,.084,.059);
+  part('sphere',e,fabric,0,0,0,.052,.054,.052);
+  part('capsule',e,staff?fabric:skin,0,-.109,0,.046,.069,.048);
+  part('sphere',e,skin,0,-.22,.008,.046,.071,.035);
+  arms.push(a);elbows.push(e);
+ }
+ return {g,rig,body,head,legs,knees,feet,arms,elbows,phase:rand()*Math.PI*2,blend:0,speed:1.04+rand()*.27,face:null};
+}
+function angleTo(current,target){return Math.atan2(Math.sin(target-current),Math.cos(target-current))}
+function turnPerson(p,direction,dt){p.g.rotation.y+=T.MathUtils.clamp(angleTo(p.g.rotation.y,direction),-dt*5,dt*5)}
+function animatePerson(p,dt,walking){
+ p.blend=T.MathUtils.lerp(p.blend,walking?1:0,1-Math.exp(-dt*9));
+ if(walking)p.phase+=dt*(Math.PI*2*p.speed/.85);
+ const b=p.blend,f=p.phase; p.body.rotation.z=Math.sin(f)*.028*b;p.body.rotation.y=Math.sin(f)*.055*b;
+ p.rig.position.y=-.018*b+.018*Math.cos(f*2)*b;
+ for(let i=0;i<2;i++){
+  const t=f+i*Math.PI,hip=Math.sin(t)*.43*b,knee=Math.max(0,Math.sin(t+.72))*.66*b;
+  p.legs[i].rotation.x=hip;p.knees[i].rotation.x=-knee;
+  p.feet[i].rotation.x=-hip+knee*.64;
+  p.arms[i].rotation.x=-Math.sin(t)*.29*b;
+  p.elbows[i].rotation.x=-.14-Math.max(0,-Math.sin(t))*.25*b;
+ }
+ p.head.rotation.y=T.MathUtils.lerp(p.head.rotation.y,walking?0:.09*Math.sin(f),1-Math.exp(-dt*4));
+}
+const cashier=person(4.05,1.75,0x345d50,true);cashier.g.rotation.y=-Math.PI/2;
 let state={money:500,stock:30,sales:0,level:1};try{let s=JSON.parse(localStorage.getItem('myShop-v1'));if(s&&Number.isFinite(s.money)&&Number.isFinite(s.stock)&&Number.isFinite(s.sales)&&Number.isFinite(s.level)){state={money:Math.max(0,s.money),stock:Math.max(0,Math.min(40,s.stock)),sales:Math.max(0,s.sales),level:Math.max(1,s.level)}}}catch(e){}
 const shoppers=[];let running=false,lastSpawn=0,toastUntil=0;const fmt=n=>Math.round(n).toLocaleString('ru-RU');function sync(){ $('money').textContent=fmt(state.money)+' ₽';$('stock').textContent=state.stock+'/40';$('sales').textContent=state.sales;$('customers').textContent=shoppers.length;$('sell').textContent='Пробить товар +'+(60+(state.level-1)*15)+' ₽';$('restock').disabled=state.stock>=40||state.money<Math.min(10,40-state.stock)*25;$('upgrade').disabled=state.money<state.level*600;$('upgrade').textContent='Улучшить кассу · '+fmt(state.level*600)+' ₽';$('sell').disabled=state.stock===0;$('restock').textContent=state.stock>=40?'Склад заполнен':'Закупить '+Math.min(10,40-state.stock)+' шт. · '+Math.min(10,40-state.stock)*25+' ₽';let visible=Math.round(products.length*state.stock/40);products.forEach((p,i)=>p.visible=((i*73)%products.length)<visible);try{localStorage.setItem('myShop-v1',JSON.stringify(state))}catch(e){}}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');toastUntil=performance.now()+1500}
 function sale(manual){if(!running)return false;if(!state.stock){if(manual)toast('Товар закончился');return false}state.stock--;state.money+=60+(state.level-1)*15;state.sales++;sync();toast('+'+(60+(state.level-1)*15)+' ₽ · Продажа');return true}
 $('sell').onclick=()=>sale(true);$('restock').onclick=()=>{if(state.stock<40&&state.money>=Math.min(10,40-state.stock)*25){let n=Math.min(10,40-state.stock),price=n*25;state.money-=price;state.stock+=n;sync();toast('+'+n+' товаров')}};$('upgrade').onclick=()=>{let cost=state.level*600;if(state.money>=cost){state.money-=cost;state.level++;sync();toast('Касса: уровень '+state.level)}};
 $('start').onclick=()=>{running=true;$('menu').hidden=true;lastSpawn=-100;sync()};
-function spawn(){let p=person(3.7,6.3,[0x536c8b,0xa96a55,0x8e8952,0x79688d][Math.floor(rand()*4)]);p.route=[[3.7,4.2],[1.9,4.2],[1.9,.15],[1.9,1.0],[2.65,2.7],[2.65,3.7],[3.7,4.3],[3.7,6.5]];p.i=0;p.wait=0;p.phase=rand()*6;shoppers.push(p);sync()}
+function spawn(){
+ let p=person(3.7,6.3,[0x536c8b,0xa96a55,0x8e8952,0x79688d,0xc0ad95,0x445652][Math.floor(rand()*6)]);
+ // Use the open right-hand aisle; stop beside shelves and then at the checkout.
+ p.route=[[3.7,4.2],[2.02,4.2],[2.02,-.25],[2.02,1.0],[2.53,2.7],[2.53,3.8],[3.7,4.3],[3.7,6.5]];
+ p.g.rotation.y=Math.PI;p.i=0;p.wait=0;shoppers.push(p);sync();
+}
 let az=.72,dist=23,target=new T.Vector3(0,.35,0);function cam(){camera.position.set(target.x+Math.sin(az)*dist*.77,target.y+dist*.64,target.z+Math.cos(az)*dist*.77);camera.lookAt(target)}cam();function zoom(f){dist=T.MathUtils.clamp(dist*f,12,38);cam()}$('plus').onclick=()=>zoom(.87);$('minus').onclick=()=>zoom(1.15);$('rotate').onclick=()=>{az+=Math.PI/4;cam()};$('resetCam').onclick=()=>{az=.72;dist=23;cam()};const cv=renderer.domElement,ray=new T.Raycaster();let drag=null,moved=false;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:e.clientX};moved=false;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.ox)>5)moved=true;if(moved){az-=(e.clientX-drag.x)*.006;cam()}drag.x=e.clientX;drag.y=e.clientY});cv.addEventListener('pointerup',e=>{if(drag&&!moved){const rect=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);if(ray.intersectObject(register,true).length)sale(true)}drag=null});cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.08:.92)},{passive:false});
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);resize();sync();let prev=performance.now();
-function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-prev)/1000);prev=now;if(running){if(now-lastSpawn>6500&&shoppers.length<5){spawn();lastSpawn=now}for(let j=shoppers.length-1;j>=0;j--){let p=shoppers[j];if(p.wait>0){p.wait-=dt;p.legs.forEach(l=>l.rotation.x=0);p.arms.forEach(a=>a.rotation.x=0);continue}let dest=p.route[p.i];if(!dest){scene.remove(p.g);p.g.traverse(o=>{if(o.geometry)o.geometry.dispose()});shoppers.splice(j,1);sync();continue}let dx=dest[0]-p.g.position.x,dz=dest[1]-p.g.position.z,d=Math.hypot(dx,dz);if(d<.08){p.i++;if(p.i===3)p.wait=1.4;if(p.i===5){sale(false);p.wait=1.1}continue}p.g.rotation.y=Math.atan2(dx,dz);let step=Math.min(d,dt*1.5);p.g.position.x+=dx/d*step;p.g.position.z+=dz/d*step;p.phase+=dt*8;p.legs.forEach((l,i)=>l.rotation.x=Math.sin(p.phase+i*Math.PI)*.52);p.arms.forEach((a,i)=>a.rotation.x=-Math.sin(p.phase+i*Math.PI)*.36)}}if(now>toastUntil)$('toast').classList.remove('show');renderer.render(scene,camera)}requestAnimationFrame(frame);
+function frame(now){
+ requestAnimationFrame(frame);let dt=Math.min(.05,(now-prev)/1000);prev=now;
+ if(running){
+  animatePerson(cashier,dt,false);
+  cashier.elbows[0].rotation.x=-.58+Math.sin(now*.0018)*.16;
+  cashier.elbows[1].rotation.x=-.45+Math.sin(now*.0021)*.12;
+  if(now-lastSpawn>6500&&shoppers.length<5){spawn();lastSpawn=now}
+  for(let j=shoppers.length-1;j>=0;j--){
+   let p=shoppers[j];
+   if(p.wait>0){p.wait=Math.max(0,p.wait-dt);if(p.face!==null)turnPerson(p,p.face,dt);animatePerson(p,dt,false);continue}
+   let dest=p.route[p.i];
+   if(!dest){scene.remove(p.g);shoppers.splice(j,1);sync();continue}
+   let dx=dest[0]-p.g.position.x,dz=dest[1]-p.g.position.z,d=Math.hypot(dx,dz);
+   if(d<.045){
+    p.i++;p.face=null;
+    if(p.i===3){p.wait=1.6;p.face=-Math.PI/2}
+    if(p.i===5){sale(false);p.wait=1.25;p.face=Math.PI/2}
+    animatePerson(p,dt,false);continue
+   }
+   const direction=Math.atan2(dx,dz);turnPerson(p,direction,dt);
+   // Slow down near corners and when a shopper is already in front.
+   let clear=1;
+   for(const q of shoppers){if(q===p||q.i<p.i||q.i>p.i+1)continue;const ox=q.g.position.x-p.g.position.x,oz=q.g.position.z-p.g.position.z;const forward=(ox*dx+oz*dz)/d;if(forward>0&&forward<.85&&Math.abs(ox*dz-oz*dx)/d<.31)clear=Math.min(clear,Math.max(0,(forward-.42)/.43))}
+   const step=Math.min(d,dt*p.speed*clear*Math.max(.35,Math.min(1,d/.35)));
+   p.g.position.x+=dx/d*step;p.g.position.z+=dz/d*step;
+   animatePerson(p,dt,step>dt*.12);
+  }
+ }
+ if(now>toastUntil)$('toast').classList.remove('show');renderer.render(scene,camera)
+}
+requestAnimationFrame(frame);
 </script></body></html>
