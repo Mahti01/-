@@ -3988,10 +3988,10 @@ function refreshLayoutPreview(){
   $('layoutConfirm').textContent='Построить · '+rub(cost);$('layoutConfirm').disabled=!!error||!affordable;$('layoutSell').disabled=true;return
  }
  const b=fixtureBounds(d);layoutGhost.position.set((b[0]+b[1])/2,.31,(b[2]+b[3])/2);layoutGhost.scale.set(b[1]-b[0],.14,b[3]-b[2]);
- const fresh=d.id.startsWith('new-'),error=fresh&&fixturePurchaseLock(d.group)||validateLayout(d),affordable=!fresh||state.money>=priceFixture(d.group);
+ const fresh=d.id.startsWith('new-'),registered=state.layout.rooms.some(r=>r.walls.includes(d.id)),error=registered?'Сначала снимите регистрацию помещения':fresh&&fixturePurchaseLock(d.group)||validateLayout(d),affordable=!fresh||state.money>=priceFixture(d.group);
  layoutMaterial.color.setHex(error||!affordable?0xe07065:0x79d388);
  $('layoutStatus').textContent=error||(!affordable?'Недостаточно денег':fresh?'Покупка: '+rub(priceFixture(d.group))+(d.group<7?' · дополнительные места':isStructure(d)?' · конструкция':' · декор'):'Можно разместить');
- $('layoutConfirm').disabled=!!error||!affordable;$('layoutSell').disabled=!d.id.startsWith('custom-');
+ $('layoutConfirm').disabled=!!error||!affordable;$('layoutSell').disabled=registered||!d.id.startsWith('custom-');
  $('layoutConfirm').textContent=fresh?'Купить и поставить':'Переместить'
 }
 function refreshFloorControls(){const select=$('floorFinish'),id=select.value||state.layout.floor,finish=floorFinishes[id]||floorFinishes.stone,cost=id===state.layout.floor?0:finish.cost;$('floorStatus').textContent=id===state.layout.floor?'Установлено: '+finish.name:'Замена всего пола · '+rub(cost);$('floorApply').disabled=id===state.layout.floor||state.money<cost}
@@ -4039,8 +4039,18 @@ $('layoutConfirm').onclick=()=>{
  const repeat=d.id.startsWith('new-')&&isStructure(d)&&$('layoutRepeat').checked;
  markLayoutGeometryChanged();f.g.position.x=d.x;f.g.position.z=d.z;f.g.rotation.y=d.rot;state.layout.positions[id]={x:d.x,z:d.z,rot:d.rot};updateCapacity();refreshWarehouseLocation();displays=categories.map((_,i)=>displaySlots(i));sync();sound('build');refreshLayoutList(repeat&&canAddFixture(d.group)?'new-'+d.group:id);if(repeat&&layoutDraft?.id==='new-'+d.group){layoutDraft.rot=d.rot;setLayoutPoint(...nextWallPosition(d));refreshLayoutPreview()}refreshFloorControls();toast('Оборудование размещено')
 };
+function pointNearBounds(point,bounds,pad=.2){return point[0]>bounds[0]-pad&&point[0]<bounds[1]+pad&&point[1]>bounds[2]-pad&&point[1]<bounds[3]+pad}
 function roomRoleError(room,role){
  if(!room||!Object.hasOwn(roomRoles,role))return 'Выберите назначение';
+ if(room.role==='storage'&&role!=='storage'){
+  const old=room.role;room.role='general';
+  try{
+   const p=expandedWarehousePose(),bounds=p.bounds;
+   const occupied=fixedObstacles().filter(b=>b.some((v,i)=>Math.abs(v-bounds[i])>.001)).concat(fixturePoses().flatMap(fixtureObstacleParts),futureObstacles());
+   if(occupied.some(b=>overlap(bounds,b,.12))||!warehouseAccessClear()||validateLayoutRoutes({group:-99},shopRight()-.35))return 'Сначала освободите прежнее место расширенного склада';
+   if(staffModels.some((p,i)=>p&&state.staff[i].level&&pointNearBounds(p.home,bounds,.34)))return 'Прежнее место склада занято сотрудником';
+  }finally{room.role=old}
+ }
  if(role==='storage'){
   if(!state.buildings.warehouse)return 'Сначала купите расширенный склад';
   if(room.room!=='square')return 'Для склада нужно помещение 4 × 4 м';
@@ -4052,7 +4062,8 @@ function roomRoleError(room,role){
    if(occupied.some(b=>overlap(bounds,b,.12)))return 'Освободите место для складского стеллажа';
    if(!warehouseAccessClear())return 'Нет прохода к складскому стеллажу';
    const stop=p.stop;
-   if(staffModels.some((p,i)=>p&&state.staff[i].level&&Math.hypot(p.home[0]-stop[0],p.home[1]-stop[1])<.75))return 'Место занято сотрудником';
+   if(staffModels.some((p,i)=>p&&state.staff[i].level&&(Math.hypot(p.home[0]-stop[0],p.home[1]-stop[1])<.75||pointNearBounds(p.home,bounds,.34))))return 'Место занято сотрудником';
+   for(const lane of [0,...(state.buildings.register?[1]:[])])for(let i=0;i<(lane===0?5:3);i++)if(pointNearBounds(queueSpot(lane,i),bounds,.34))return 'Стеллаж перекрывает очередь';
    if(validateLayoutRoutes({group:-99},shopRight()-.35))return 'Стеллаж перекрывает обязательный маршрут';
   }finally{room.role=old}
  }else if(role==='staff'||role==='receiving'){
