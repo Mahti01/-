@@ -3823,9 +3823,9 @@ function roomParts(d){
 function roomCost(d){return roomParts(d).reduce((n,p)=>n+priceFixture(p.group),0)}
 function layoutRoomFitsLimit(d){return state.layout.extra.filter(e=>e.group>=10).length+roomParts(d).length<=24}
 function layoutGridStep(){return $('layoutSnap').value==='0.25'?.25:.5}
-function setLayoutPoint(x,z){
+function setLayoutPoint(x,z,connect=true){
  const d=layoutDraft;if(!d)return;const step=layoutGridStep();d.x=Math.round(x/step)*step;d.z=Math.round(z/step)*step;
- if(!$('layoutConnect').checked||!isStructure(d)||d.room)return;
+ if(!connect||!$('layoutConnect').checked||!isStructure(d)||d.room)return;
  let best=.52,point=null;
  for(const f of fixtures){if(f.id===d.id||!isStructure(f))continue;
   for(const a of wallEndpoints(d))for(const b of wallEndpoints(fixturePose(f))){
@@ -3948,7 +3948,7 @@ $('layoutEnter').onclick=openLayout;
 $('layoutClose').onclick=closeLayout;$('fixtureSelect').onchange=selectLayoutFixture;
 $('layoutFilter').onchange=()=>refreshLayoutList();$('layoutSnap').onchange=()=>{if(layoutDraft){setLayoutPoint(layoutDraft.x,layoutDraft.z);refreshLayoutPreview()}};
 $('layoutConnect').onchange=()=>{if(layoutDraft){setLayoutPoint(layoutDraft.x,layoutDraft.z);refreshLayoutPreview()}};
-function shiftLayout(dx,dz){if(layoutDraft){setLayoutPoint(layoutDraft.x+dx*layoutGridStep()/.5,layoutDraft.z+dz*layoutGridStep()/.5);refreshLayoutPreview()}}
+function shiftLayout(dx,dz){if(layoutDraft){setLayoutPoint(layoutDraft.x+dx*layoutGridStep()/.5,layoutDraft.z+dz*layoutGridStep()/.5,false);refreshLayoutPreview()}}
 $('layoutLeft').onclick=()=>shiftLayout(-.5,0);$('layoutRight').onclick=()=>shiftLayout(.5,0);$('layoutBack').onclick=()=>shiftLayout(0,-.5);$('layoutForward').onclick=()=>shiftLayout(0,.5);
 $('layoutRotate').onclick=()=>{if(layoutDraft){layoutDraft.rot=(layoutDraft.rot+Math.PI/2)%(Math.PI*2);setLayoutPoint(layoutDraft.x,layoutDraft.z);refreshLayoutPreview()}};
 $('layoutConfirm').onclick=()=>{
